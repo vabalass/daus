@@ -12,7 +12,7 @@ django-extensions = "^4.1"
 gunicorn = "^26.2.0"
 psycopg = "^3.3.4"
 django-storages = { extras = ["s3"], version = "^1.14.6" }
-djangorestframework = "^3.18.0"
+djangorestframework = "^3.18.1"
 djangorestframework-simplejwt = "^5.5.1"
 drf-spectacular = "*"
 drf-standardized-errors = { extras = ["openapi"], version = "^0.16.0" }
