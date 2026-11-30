@@ -63,7 +63,7 @@ jobs:
         run: poetry install --no-interaction
 
       - name: Install dependencies with apt
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.0
         with:
           packages: gettext
           version: 1.0
