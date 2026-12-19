@@ -1,0 +1,121 @@
+---
+/**
+ * AutoCAD-style crosshair pointer: two full-viewport hairlines and a pickbox
+ * following the mouse. Only for a fine pointer that can hover (mouse,
+ * trackpad); touch screens get nothing. The overlay never takes clicks.
+ * See ideas/autocad-cursor.md (option 2).
+ */
+---
+
+<div class="crosshair" aria-hidden="true">
+  <span class="crosshair-h"></span>
+  <span class="crosshair-v"></span>
+  <span class="crosshair-box"></span>
+</div>
+
+<style is:global>
+  .crosshair {
+    display: none;
+  }
+  /* The script adds .has-crosshair only on a mouse/trackpad, outside /keystatic,
+     so without JS the native pointer stays. */
+  html.has-crosshair,
+  html.has-crosshair * {
+    cursor: none !important;
+  }
+  html.has-crosshair :is(input, textarea, select, [contenteditable='true']) {
+    cursor: text !important;
+  }
+  html.has-crosshair .crosshair {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    opacity: 0;
+    --crosshair-ink: rgba(17, 17, 17, 0.35);
+  }
+  html.has-crosshair .crosshair.is-visible {
+    opacity: 1;
+  }
+  .crosshair > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+  .crosshair-h {
+    width: 100%;
+    height: 1px;
+    background: var(--crosshair-ink);
+  }
+  .crosshair-v {
+    width: 1px;
+    height: 100%;
+    background: var(--crosshair-ink);
+  }
+  .crosshair-box {
+    width: 9px;
+    height: 9px;
+    margin: -4px 0 0 -4px;
+    border: 1px solid var(--crosshair-ink);
+  }
+  /* Over something clickable the pickbox fills in, so links still read as links. */
+  .crosshair.is-over-link .crosshair-box {
+    background: var(--crosshair-ink);
+  }
+</style>
+
+<script>
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const root = document.documentElement;
+  const overlay = document.querySelector<HTMLElement>('.crosshair');
+
+  if (overlay && !location.pathname.startsWith('/keystatic')) {
+    const h = overlay.querySelector<HTMLElement>('.crosshair-h')!;
+    const v = overlay.querySelector<HTMLElement>('.crosshair-v')!;
+    const box = overlay.querySelector<HTMLElement>('.crosshair-box')!;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    // One write per frame, transform only: the lines sit exactly under the
+    // pointer with no easing (so nothing changes under prefers-reduced-motion).
+    const draw = () => {
+      frame = 0;
+      h.style.transform = `translate3d(0, ${y}px, 0)`;
+      v.style.transform = `translate3d(${x}px, 0, 0)`;
+      box.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      x = Math.round(e.clientX);
+      y = Math.round(e.clientY);
+      overlay.classList.add('is-visible');
+      const target = e.target instanceof Element ? e.target : null;
+      overlay.classList.toggle('is-over-link', !!target?.closest('a[href], button, [role="button"], label, summary'));
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const hide = () => overlay.classList.remove('is-visible');
+    const onOut = (e: PointerEvent) => {
+      if (!e.relatedTarget) hide();
+    };
+
+    const apply = () => {
+      root.classList.toggle('has-crosshair', fine.matches);
+      if (fine.matches) {
+        document.addEventListener('pointermove', onMove, { passive: true });
+        document.addEventListener('pointerout', onOut);
+        window.addEventListener('blur', hide);
+      } else {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerout', onOut);
+        window.removeEventListener('blur', hide);
+        hide();
+      }
+    };
+    apply();
+    fine.addEventListener('change', apply);
+  }
+</script>
