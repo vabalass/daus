@@ -4,10 +4,15 @@ Guidance for AI coding agents working in this repository.
 
 ## Current state
 
-This repo holds only **content and design references** for a black & white
-architecture portfolio for Audrius Žalneravičius. The earlier Django
-prototype was deliberately removed (it is in git history; do not restore
-it unless asked). The site will be reimplemented later with a new framework.
+A black & white architecture portfolio for Audrius Žalneravičius, being
+built with Astro (Vercel adapter, static output) per
+`docs/implementation-plan.md`. The earlier Django prototype was deliberately
+removed (it is in git history; do not restore it unless asked).
+
+- No test suite: `npm run build` is the check; inspect `dist/` for output.
+- Every page uses `src/layouts/BaseLayout.astro` (header, `<main class="container">`,
+  footer). Lay out columns with the `.grid` class from `src/styles/global.css`.
+- Never load fonts from Google; Archivo Narrow comes from `@fontsource/archivo-narrow`.
 
 ## Content
 
