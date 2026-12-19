@@ -23,6 +23,12 @@ const lang = toLang(Astro.currentLocale);
 const settings = await getSiteSettings();
 const { title = 'DAUS', description = settings.description[lang], image } = Astro.props;
 
+// Link previews (Messenger, Facebook, WhatsApp…) often show only the title, so it
+// names the architect too: "DAUS — Audrius Žalneravičius" on the home page,
+// "<page title> · Audrius Žalneravičius" elsewhere. The tab <title> stays short.
+const AUTHOR = 'Audrius Žalneravičius';
+const previewTitle = title === 'DAUS' ? `DAUS — ${AUTHOR}` : `${title} · ${AUTHOR}`;
+
 // The 404 page is served at any unknown URL, so it gets no canonical address.
 const pageUrl = Astro.url.pathname.startsWith('/404') ? null : new URL(Astro.url.pathname, Astro.site).href;
 // JPEG at the size previews expect; crawlers need an absolute URL.
@@ -41,8 +47,8 @@ const ogImageUrl = ogImage ? new URL(ogImage.src, Astro.site).href : null;
     {description && <meta name="description" content={description} />}
     {pageUrl && <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DAUS" />
-    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={`DAUS — ${AUTHOR}`} />
+    <meta property="og:title" content={previewTitle} />
     {description && <meta property="og:description" content={description} />}
     {pageUrl && <meta property="og:url" content={pageUrl} />}
     <meta property="og:locale" content={ogLocale[lang]} />
