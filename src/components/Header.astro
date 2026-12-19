@@ -1,26 +1,37 @@
 ---
-import { siteSettings } from '../lib/site';
-import { getCategories } from '../lib/content';
+import { getCategories, getSiteSettings } from '../lib/content';
+import { SHOW_LANGUAGE_TOGGLE, equivalentPath, listPath, toLang } from '../lib/i18n';
 
 /**
- * Main menu. Category items are plain links to /?kategorija=<value>; on the
- * Project list (home page) the filter script in src/scripts/category-filter.ts
- * takes over their clicks and filters in place. Only the home page marks an
- * item as current ("Visi projektai" until the script reads the URL).
+ * Main menu. Category items are plain links to <list>?kategorija=<value>; on
+ * the Project list the filter script in src/scripts/category-filter.ts takes
+ * over their clicks and filters in place. Only the Project list marks an item
+ * as current ("Visi projektai" until the script reads the URL).
+ * The LT/EN toggle shows only when SHOW_LANGUAGE_TOGGLE is on.
  */
+const lang = toLang(Astro.currentLocale);
 const categories = await getCategories();
-const isHome = Astro.url.pathname === '/';
+const settings = await getSiteSettings();
+const home = listPath(lang);
+const isHome = Astro.url.pathname === home;
+
+const ui = {
+  lt: { all: 'Visi projektai', contact: 'Kontaktai', nav: 'Pagrindinis meniu', toggle: 'Kalba' },
+  en: { all: 'All projects', contact: 'Contact', nav: 'Main menu', toggle: 'Language' },
+}[lang];
 
 const filters = [
-  { label: 'Visi projektai', href: '/', category: '' },
-  ...categories.map((c) => ({ label: c.label.lt, href: `/?kategorija=${c.value}`, category: c.value })),
+  { label: ui.all, href: home, category: '' },
+  ...categories.map((c) => ({ label: c.label[lang], href: `${home}?kategorija=${c.value}`, category: c.value })),
 ];
+const otherLang = lang === 'lt' ? 'en' : 'lt';
+const otherHref = equivalentPath(Astro.url.pathname, otherLang);
 ---
 
 <header class="container grid site-header">
-  <a class="logo" href="/">DAUS</a>
-  <p class="description">{siteSettings.description}</p>
-  <nav aria-label="Pagrindinis meniu">
+  <a class="logo" href={home}>DAUS</a>
+  <p class="description">{settings.description[lang]}</p>
+  <nav aria-label={ui.nav}>
     {
       filters.map((f) => (
         <a
@@ -32,13 +43,16 @@ const filters = [
         </a>
       ))
     }
-    <a href="#kontaktai">Kontaktai</a>
-    {/* Language switch: wired up with the English pages (#19). */}
-    <div class="lang">
-      <span class="lang-current">LT</span>
-      <span aria-hidden="true" class="lang-sep">/</span>
-      <span>EN</span>
-    </div>
+    <a href="#kontaktai">{ui.contact}</a>
+    {
+      SHOW_LANGUAGE_TOGGLE && (
+        <div class="lang" role="group" aria-label={ui.toggle}>
+          {lang === 'lt' ? <span class="lang-current">LT</span> : <a href={otherHref} hreflang="lt" lang="lt">LT</a>}
+          <span aria-hidden="true" class="lang-sep">/</span>
+          {lang === 'en' ? <span class="lang-current">EN</span> : <a href={otherHref} hreflang="en" lang="en">EN</a>}
+        </div>
+      )
+    }
   </nav>
 </header>
 
