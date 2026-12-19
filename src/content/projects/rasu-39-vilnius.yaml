@@ -1,0 +1,28 @@
+title: Gamybinio pastato rekonstrukcija, Rasų g. 39
+title_en: ''
+short_label_lt: Gamybinis pastatas Rasų g. 39 Vilnius
+short_label_en: ''
+category: komerciniai
+location_lt: Vilnius
+location_en: ''
+years: 2005-2007
+architects_lt: Arch. PV/PDV A. Žalneravičius.
+architects_en: ''
+description_lt: 'Gamybinio pastato rekonstrukcija, įrengiant administracines patalpas. Užsakovas: UAB "ADAMPOLIS" įg. "MAN" atstovas, Rasų g. 39, Vilnius. Komplekso nr. 00-01A.'
+description_en: ''
+cover_photo: /src/assets/projects/rasu-39-vilnius/cover_photo.jpg
+site_plan: /src/assets/projects/rasu-39-vilnius/site_plan.jpg
+gallery:
+  - image: /src/assets/projects/rasu-39-vilnius/gallery/0/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/rasu-39-vilnius/gallery/1/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/rasu-39-vilnius/gallery/2/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/rasu-39-vilnius/gallery/3/image.jpg
+    caption_lt: ''
+    caption_en: ''
+published: true

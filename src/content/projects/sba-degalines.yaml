@@ -1,0 +1,25 @@
+title: SBA koncerno kartotinės degalinės
+title_en: ''
+short_label_lt: Degalinių tinklas SBA Lietuva Minskas
+short_label_en: ''
+category: komerciniai
+location_lt: Kelios vietos Lietuvoje, realizuota Minske
+location_en: ''
+years: 1996-1999
+architects_lt: 'Arch. D. Čeplinskas, Arch. PDV G. Kuginys, Arch. A. Žalneravičius. Interjeras: SBA dizaineriai R. Jončas ir R. Sutkaitienė. Projekto vykdymo priežiūra Minske: R. Palubeckis.'
+architects_en: ''
+description_lt: 'SBA koncerno kartotinės degalinės projektas su pririšimais keliose Lietuvos vietose, realizuota Minske. Užsakovas: SBA grupė.'
+description_en: ''
+cover_photo: /src/assets/projects/sba-degalines/cover_photo.jpg
+site_plan: null
+gallery:
+  - image: /src/assets/projects/sba-degalines/gallery/0/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/sba-degalines/gallery/1/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/sba-degalines/gallery/2/image.jpg
+    caption_lt: ''
+    caption_en: ''
+published: true

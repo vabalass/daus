@@ -1,0 +1,37 @@
+---
+/**
+ * The one site-wide 404 (Vercel serves 404.html for any unmatched URL,
+ * /en/... included), so it carries an English line too.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Puslapis nerastas — DAUS">
+  <section class="grid not-found">
+    <a class="back" href="/">← Atgal</a>
+    <div>
+      <h1>Puslapis nerastas</h1>
+      <p lang="en">Page not found. <a href="/en/">Back to the projects</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    align-items: start;
+    padding: 56px 0 160px;
+  }
+  .back {
+    justify-self: start;
+    color: var(--grey);
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  p {
+    margin: 0;
+    color: var(--grey);
+  }
+</style>

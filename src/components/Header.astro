@@ -1,0 +1,129 @@
+---
+import { getCategories, getSiteSettings } from '../lib/content';
+import { SHOW_LANGUAGE_TOGGLE, equivalentPath, listPath, toLang } from '../lib/i18n';
+
+/**
+ * Main menu. Category items are plain links to <list>?kategorija=<value>; on
+ * the Project list the filter script in src/scripts/category-filter.ts takes
+ * over their clicks and filters in place. Only the Project list marks an item
+ * as current ("Visi projektai" until the script reads the URL).
+ * The LT/EN toggle shows only when SHOW_LANGUAGE_TOGGLE is on.
+ */
+const lang = toLang(Astro.currentLocale);
+const categories = await getCategories();
+const settings = await getSiteSettings();
+const home = listPath(lang);
+const isHome = Astro.url.pathname === home;
+
+const ui = {
+  lt: { all: 'Visi projektai', contact: 'Kontaktai', nav: 'Pagrindinis meniu', toggle: 'Kalba' },
+  en: { all: 'All projects', contact: 'Contact', nav: 'Main menu', toggle: 'Language' },
+}[lang];
+
+const filters = [
+  { label: ui.all, href: home, category: '' },
+  ...categories.map((c) => ({ label: c.label[lang], href: `${home}?kategorija=${c.value}`, category: c.value })),
+];
+const otherLang = lang === 'lt' ? 'en' : 'lt';
+const otherHref = equivalentPath(Astro.url.pathname, otherLang);
+---
+
+<header class="container grid site-header">
+  <a class="logo" href={home}>DAUS</a>
+  <p class="description">{settings.description[lang]}</p>
+  <nav aria-label={ui.nav}>
+    {
+      filters.map((f) => (
+        <a
+          href={f.href}
+          data-filter={f.category}
+          aria-current={isHome && f.category === '' ? 'page' : undefined}
+        >
+          {f.label}
+        </a>
+      ))
+    }
+    <a href="#kontaktai">{ui.contact}</a>
+    {
+      SHOW_LANGUAGE_TOGGLE && (
+        <div class="lang" role="group" aria-label={ui.toggle}>
+          {lang === 'lt' ? <span class="lang-current">LT</span> : <a href={otherHref} hreflang="lt" lang="lt">LT</a>}
+          <span aria-hidden="true" class="lang-sep">/</span>
+          {lang === 'en' ? <span class="lang-current">EN</span> : <a href={otherHref} hreflang="en" lang="en">EN</a>}
+        </div>
+      )
+    }
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    padding-top: 40px;
+    align-items: start;
+  }
+  .logo {
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .description {
+    margin: 0;
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 16px;
+    line-height: 1.25;
+    color: var(--grey);
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  nav a[aria-current] {
+    color: var(--ink);
+  }
+  .lang {
+    display: flex;
+    gap: 4px;
+  }
+  .lang-current {
+    color: var(--ink);
+  }
+  .lang-sep {
+    color: #bbb;
+  }
+  /* Phone: DAUS + description on the left, menu stacked on the right. */
+  @media (max-width: 760px) {
+    .site-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 24px;
+      row-gap: 14px;
+      padding-top: 28px;
+    }
+    .logo {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 17px;
+    }
+    .description {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 16px;
+    }
+    nav {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    /* Taller touch targets. */
+    nav > a,
+    .lang {
+      padding: 2px 0;
+    }
+  }
+</style>

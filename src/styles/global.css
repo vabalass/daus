@@ -1,0 +1,73 @@
+/* Black & white. Small text is 16px grey; links never underlined. No dividers. */
+:root {
+  --ink: #111;
+  --grey: #6b6b6b;
+  --grey-light: #b5b5b5;
+  --font: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+a,
+a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+hr {
+  display: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/*
+ * Shared page grid: site plan | photo | narrow text column.
+ * .container centres content at 1440px with 80px side padding;
+ * .grid gives the three columns. Header, footer and the project list all use it.
+ */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) 96px;
+  column-gap: 48px;
+}
+
+/*
+ * Phone (<= 760px): 24px side padding, one column. Components that need a
+ * different phone arrangement (header, list rows) override this.
+ */
+@media (max-width: 760px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

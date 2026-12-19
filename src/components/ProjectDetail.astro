@@ -1,0 +1,218 @@
+---
+/**
+ * Project page body (everything inside <main>), for one language. The LT route
+ * is src/pages/projektai/[slug].astro; EN routes can reuse this with lang="en".
+ */
+import { Image } from 'astro:assets';
+import type { Lang, Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  /** Next Published Project in Project order (last wraps to first). */
+  next: Project;
+  lang: Lang;
+}
+
+const { project, next, lang } = Astro.props;
+
+const ui = {
+  lt: { nav: 'Projektų naršymas', back: '← Atgal', next: 'Kitas →', list: '/', project: (s: string) => `/projektai/${s}/` },
+  en: { nav: 'Project navigation', back: '← Back', next: 'Next →', list: '/en/', project: (s: string) => `/en/projects/${s}/` },
+}[lang];
+
+// Unlabeled lines; empty fields produce no line.
+const meta = [project.location[lang], project.years, project.architects[lang]].filter((l) => l.trim());
+const number = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<nav class="grid project-nav" aria-label={ui.nav}>
+  <a class="nav-link" href={ui.list}>{ui.back}</a>
+  <span></span>
+  <a class="nav-link next" href={ui.project(next.slug)}>{ui.next}</a>
+</nav>
+
+<section class="grid intro">
+  <div class="intro-meta">
+    <span class="number" aria-hidden="true">{project.number}</span>
+    {meta.length > 0 && <p class="meta">{meta.map((line, i) => (i > 0 ? [<br />, line] : line))}</p>}
+  </div>
+  {project.description[lang] ? <p class="description">{project.description[lang]}</p> : <span></span>}
+  <h1 class="words">{project.title[lang]}</h1>
+</section>
+
+<div class="gallery">
+  {
+    project.gallery.map(({ image, caption }, i) => (
+      <figure class="grid">
+        <div class="figure-number">
+          <span class="number" aria-hidden="true">{number(i)}</span>
+        </div>
+        <div class="figure-image">
+          <Image
+            src={image}
+            alt={caption[lang]}
+            widths={[800, 1200, 1800]}
+            sizes="(min-width: 1440px) 830px, (max-width: 760px) calc(100vw - 48px), 60vw"
+            class={image.height > image.width ? 'tall' : 'wide'}
+          />
+        </div>
+        <figcaption>{caption[lang] && <span class="words">{caption[lang]}</span>}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<nav class="grid project-nav bottom" aria-label={ui.nav}>
+  <a class="nav-link" href={ui.list}>{ui.back}</a>
+</nav>
+
+<style>
+  .project-nav {
+    margin-top: 56px;
+  }
+  .project-nav.bottom {
+    margin-top: 160px;
+  }
+  .nav-link {
+    justify-self: start;
+    color: var(--grey);
+  }
+  .next {
+    white-space: nowrap;
+  }
+  .intro {
+    align-items: start;
+    padding: 96px 0 120px;
+  }
+  .intro-meta {
+    position: relative;
+    min-width: 0;
+  }
+  .intro-meta .number {
+    position: absolute;
+    top: -32px;
+    left: 0;
+  }
+  .number {
+    font-size: 11px;
+    line-height: 1;
+    color: #e2e2e2;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta,
+  .description {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--grey);
+  }
+  .description {
+    max-width: 600px;
+  }
+  /* One word per line: the box shrinks to its longest word. */
+  .words {
+    width: min-content;
+    color: var(--grey);
+  }
+  h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+  }
+  figure {
+    margin: 0;
+    align-items: stretch;
+  }
+  .figure-number {
+    position: relative;
+  }
+  .figure-number .number {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .figure-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .figure-image img {
+    height: auto;
+  }
+  .figure-image img.wide {
+    width: 100%;
+    background: #f2f2f2;
+  }
+  .figure-image img.tall {
+    width: auto;
+    max-width: 100%;
+    max-height: 720px;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  /*
+   * Phone: one column. Atgal left / Kitas right with 44px touch targets;
+   * title (on one line), then meta, then description; each figure is
+   * number, image, caption.
+   */
+  @media (max-width: 760px) {
+    .project-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    .project-nav.bottom {
+      margin-top: 80px;
+    }
+    .project-nav > span {
+      display: none;
+    }
+    .nav-link {
+      padding: 12px 0;
+    }
+    .intro {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 64px 0 80px;
+    }
+    .intro-meta {
+      position: static;
+    }
+    .intro-meta .number {
+      top: 32px;
+    }
+    .intro h1 {
+      order: -1;
+      width: auto;
+    }
+    .gallery {
+      gap: 64px;
+    }
+    figure {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .figure-number .number {
+      position: static;
+    }
+    .figure-image img.tall {
+      max-height: 80vh;
+    }
+    figcaption .words {
+      width: auto;
+    }
+  }
+</style>

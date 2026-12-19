@@ -1,0 +1,31 @@
+title: Daugiabutis su komercinėmis patalpomis, Raitininkų g. 2
+title_en: ''
+short_label_lt: Daugiabutis namas Raitininkų g. 2 Vilnius
+short_label_en: ''
+category: gyvenamieji
+location_lt: Vilnius (Sporto g.)
+location_en: ''
+years: 2001-2003
+architects_lt: Arch. V. Kormilcevas, Arch. PDV A. Žalneravičius, G. Laukys.
+architects_en: ''
+description_lt: 'Detalusis planas ir daugiabutis gyvenamasis namas su komercinėmis patalpomis Raitininkų g. 2, (Sporto g. 3) Vilniuje. Užsakovas: UAB "Mabilta". Komplekso nr. 00-0dg-1.'
+description_en: ''
+cover_photo: /src/assets/projects/raitininku-2-vilnius/cover_photo.jpg
+site_plan: /src/assets/projects/raitininku-2-vilnius/site_plan.jpg
+gallery:
+  - image: /src/assets/projects/raitininku-2-vilnius/gallery/0/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/raitininku-2-vilnius/gallery/1/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/raitininku-2-vilnius/gallery/2/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/raitininku-2-vilnius/gallery/3/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/raitininku-2-vilnius/gallery/4/image.jpg
+    caption_lt: ''
+    caption_en: ''
+published: true
