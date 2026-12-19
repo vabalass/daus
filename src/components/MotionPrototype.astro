@@ -1,0 +1,363 @@
+---
+/**
+ * PROTOTYPE, throwaway (branch prototype/motion, never merge into main).
+ *
+ * Question: which kind of movement makes the site feel modern without breaking
+ * its calm? Five variants on the real pages, switchable with ?motion=a…e or the
+ * floating bar (← → keys also work). The choice is kept while you click around.
+ *
+ *   A  Be judesio  today's site, for comparison
+ *   B  Iškilimas   rows and images rise and fade in as you scroll
+ *   C  Brėžinys    photos wipe up, site plans "draw" left to right like a plotter
+ *   D  Gylis       photos settle from a slight zoom, slow parallax while scrolling
+ *   E  Perėjimai   the cover photo morphs into the project page; hover focuses a row
+ *
+ * Not rendered in a Vercel production build.
+ */
+const show = process.env.VERCEL_ENV !== 'production';
+---
+
+{
+  show && (
+    <>
+      <script is:inline>
+        (() => {
+          const KEYS = ['a', 'b', 'c', 'd', 'e'];
+          const fromUrl = new URLSearchParams(location.search).get('motion');
+          let m = KEYS.includes(fromUrl) ? fromUrl : sessionStorage.getItem('motion');
+          if (!KEYS.includes(m)) m = 'b';
+          sessionStorage.setItem('motion', m);
+          document.documentElement.dataset.motion = m;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.motion = 'a';
+
+          const motion = () => document.documentElement.dataset.motion;
+          const path = (u) => new URL(u, location.href).pathname;
+          const isDetail = (p) => /\/(projektai|projects)\/[^/]+\/?$/.test(p);
+
+          // E: cross-document view transitions. Other variants skip them.
+          addEventListener('pageswap', (e) => {
+            if (!e.viewTransition) return;
+            if (motion() !== 'e') return e.viewTransition.skipTransition();
+            const to = e.activation && e.activation.entry ? path(e.activation.entry.url) : '';
+            let el = null;
+            if (isDetail(to) && !isDetail(location.pathname)) {
+              const link = [...document.querySelectorAll('.projects a.row')].find((a) => path(a.href) === to);
+              el = link && link.querySelector('.ph');
+            } else if (!isDetail(to) && isDetail(location.pathname)) {
+              el = document.querySelector('.gallery img');
+            }
+            if (el) el.style.viewTransitionName = 'hero';
+          });
+          addEventListener('pagereveal', (e) => {
+            if (!e.viewTransition) return;
+            if (motion() !== 'e') return e.viewTransition.skipTransition();
+            const from = navigation.activation && navigation.activation.from ? path(navigation.activation.from.url) : '';
+            let el = null;
+            if (isDetail(location.pathname) && !isDetail(from)) {
+              el = document.querySelector('.gallery img');
+            } else if (isDetail(from) && !isDetail(location.pathname)) {
+              const link = [...document.querySelectorAll('.projects a.row')].find((a) => path(a.href) === from);
+              el = link && link.querySelector('.ph');
+            }
+            if (el) {
+              el.style.viewTransitionName = 'hero';
+              e.viewTransition.finished.finally(() => (el.style.viewTransitionName = ''));
+            }
+          });
+
+          addEventListener('DOMContentLoaded', () => {
+            const root = document.documentElement;
+
+            // Reveal targets: JS adds .m-t, so without JS nothing is hidden.
+            const targets = document.querySelectorAll('.projects .row, .gallery figure, .intro, .about > *, .project-nav');
+            if (motion() === 'd') {
+              document.querySelectorAll('.projects .ph').forEach((img) => {
+                const frame = document.createElement('div');
+                frame.className = 'm-frame';
+                img.replaceWith(frame);
+                frame.append(img);
+              });
+            }
+            const io = new IntersectionObserver(
+              (entries) => entries.forEach((en) => {
+                if (en.isIntersecting) {
+                  en.target.classList.add('m-in');
+                  io.unobserve(en.target);
+                }
+              }),
+              { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+            );
+            targets.forEach((t) => {
+              t.classList.add('m-t');
+              io.observe(t);
+            });
+            requestAnimationFrame(() => root.classList.add('m-ready'));
+
+            // D: slow parallax inside the photo frame.
+            if (motion() === 'd') {
+              const imgs = [...document.querySelectorAll('.m-frame img, .gallery .figure-image img')];
+              let ticking = false;
+              const update = () => {
+                const vh = innerHeight;
+                imgs.forEach((img) => {
+                  const r = img.parentElement.getBoundingClientRect();
+                  if (r.bottom < 0 || r.top > vh) return;
+                  const p = (r.top + r.height / 2 - vh / 2) / vh; // -1…1
+                  img.style.setProperty('--py', `${(p * -4).toFixed(2)}%`);
+                });
+                ticking = false;
+              };
+              addEventListener('scroll', () => {
+                if (!ticking) requestAnimationFrame(update);
+                ticking = true;
+              }, { passive: true });
+              update();
+            }
+
+            // Floating switcher (not part of the design).
+            const NAMES = { a: 'Be judesio', b: 'Iškilimas', c: 'Brėžinys', d: 'Gylis', e: 'Perėjimai' };
+            const go = (step) => {
+              const next = KEYS[(KEYS.indexOf(m) + step + KEYS.length) % KEYS.length];
+              sessionStorage.setItem('motion', next);
+              const u = new URL(location.href);
+              u.searchParams.set('motion', next);
+              location.replace(u);
+            };
+            const bar = document.createElement('div');
+            bar.className = 'm-bar';
+            bar.innerHTML = `<button data-s="-1" aria-label="Ankstesnis">‹</button>
+              <span><b>${m.toUpperCase()}</b> ${NAMES[m]}</span>
+              <button data-s="1" aria-label="Kitas">›</button>
+              <button data-r title="Kartoti nuo viršaus">↺</button>`;
+            bar.addEventListener('click', (e) => {
+              const b = e.target.closest('button');
+              if (!b) return;
+              if (b.dataset.r !== undefined) {
+                scrollTo(0, 0);
+                return location.reload();
+              }
+              go(Number(b.dataset.s));
+            });
+            document.body.append(bar);
+            addEventListener('keydown', (e) => {
+              if (e.target.closest('input, textarea, [contenteditable]')) return;
+              if (e.key === 'ArrowLeft') go(-1);
+              if (e.key === 'ArrowRight') go(1);
+            });
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          });
+        })();
+      </script>
+      <style is:global>
+        @view-transition {
+          navigation: auto;
+        }
+        :root {
+          --m-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        /* ---------- B · Iškilimas: rise and fade ---------- */
+        [data-motion='b'] .site-header > * {
+          animation: m-rise 1s var(--m-ease) both;
+        }
+        [data-motion='b'] .site-header > :nth-child(2) { animation-delay: 0.08s; }
+        [data-motion='b'] .site-header > :nth-child(3) { animation-delay: 0.16s; }
+        [data-motion='b'] .row.m-t :is(.ph, .plan, .label, .num),
+        [data-motion='b'] figure.m-t > *,
+        [data-motion='b'] :is(.intro, .about > *, .project-nav).m-t {
+          opacity: 0;
+          transform: translateY(36px);
+          transition:
+            opacity 1s var(--m-ease),
+            transform 1.1s var(--m-ease),
+            filter 0.5s ease;
+        }
+        [data-motion='b'] .row.m-t .plan { transition-delay: 0.12s; }
+        [data-motion='b'] .row.m-t :is(.label, .num) { transition-delay: 0.24s; }
+        [data-motion='b'] figure.m-t figcaption { transition-delay: 0.2s; }
+        [data-motion='b'] .row.m-in :is(.ph, .plan, .label, .num),
+        [data-motion='b'] figure.m-in > *,
+        [data-motion='b'] :is(.intro, .about > *, .project-nav).m-in {
+          opacity: 1;
+          transform: none;
+        }
+        @keyframes m-rise {
+          from { opacity: 0; transform: translateY(16px); }
+        }
+
+        /* ---------- C · Brėžinys: wipe and draw ---------- */
+        [data-motion='c'] .site-header .logo {
+          animation: m-draw 1.2s var(--m-ease) both;
+        }
+        [data-motion='c'] .row.m-t .ph,
+        [data-motion='c'] figure.m-t img {
+          clip-path: inset(100% 0 0 0);
+          transition:
+            clip-path 1.3s cubic-bezier(0.65, 0, 0.25, 1),
+            filter 0.5s ease;
+        }
+        [data-motion='c'] .row.m-t .plan {
+          clip-path: inset(0 100% 0 0);
+          transition: clip-path 1.8s cubic-bezier(0.45, 0, 0.35, 1) 0.45s;
+        }
+        [data-motion='c'] .row.m-t :is(.label, .num),
+        [data-motion='c'] figure.m-t figcaption,
+        [data-motion='c'] :is(.intro, .about > *, .project-nav).m-t {
+          opacity: 0;
+          transition: opacity 0.8s ease 1s;
+        }
+        [data-motion='c'] :is(.intro, .about > *, .project-nav).m-t { transition-delay: 0.1s; }
+        [data-motion='c'] .about > .m-t img { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.25, 1); }
+        [data-motion='c'] .about > .m-in img { clip-path: inset(0); }
+        [data-motion='c'] .row.m-in :is(.ph, .plan),
+        [data-motion='c'] figure.m-in img {
+          clip-path: inset(0);
+        }
+        [data-motion='c'] .row.m-in :is(.label, .num),
+        [data-motion='c'] figure.m-in figcaption,
+        [data-motion='c'] :is(.intro, .about > *, .project-nav).m-in {
+          opacity: 1;
+        }
+        @keyframes m-draw {
+          from { clip-path: inset(0 100% 0 0); }
+          to { clip-path: inset(0); }
+        }
+
+        /* ---------- D · Gylis: settle from zoom, parallax ---------- */
+        [data-motion='d'] .m-frame,
+        [data-motion='d'] .gallery .figure-image {
+          overflow: hidden;
+          min-width: 0;
+        }
+        [data-motion='d'] .m-frame { display: flex; }
+        @media (max-width: 760px) {
+          [data-motion='d'] .m-frame { order: 1; }
+        }
+        [data-motion='d'] .m-frame img,
+        [data-motion='d'] .gallery .figure-image img {
+          --py: 0%;
+          --s: 1.08;
+          transform: translateY(var(--py)) scale(var(--s));
+          transition:
+            transform 0.25s linear,
+            filter 0.5s ease;
+        }
+        [data-motion='d'] .row.m-t .m-frame img,
+        [data-motion='d'] figure.m-t .figure-image img {
+          --s: 1.25;
+          opacity: 0;
+          transition:
+            transform 0.25s linear,
+            --s 2s var(--m-ease),
+            opacity 1.2s ease,
+            filter 0.5s ease;
+        }
+        [data-motion='d'] .row.m-in .m-frame img,
+        [data-motion='d'] figure.m-in .figure-image img {
+          --s: 1.08;
+          opacity: 1;
+        }
+        [data-motion='d'] .row:hover .m-frame img { --s: 1.12; }
+        [data-motion='d'] .row.m-t :is(.plan, .label, .num),
+        [data-motion='d'] figure.m-t figcaption,
+        [data-motion='d'] :is(.intro, .about > *, .project-nav).m-t {
+          opacity: 0;
+          transition: opacity 1.4s ease 0.3s;
+        }
+        [data-motion='d'] .row.m-in :is(.plan, .label, .num),
+        [data-motion='d'] figure.m-in figcaption,
+        [data-motion='d'] :is(.intro, .about > *, .project-nav).m-in {
+          opacity: 1;
+        }
+        @property --s {
+          syntax: '<number>';
+          inherits: false;
+          initial-value: 1;
+        }
+
+        /* ---------- E · Perėjimai: page morph + hover focus ---------- */
+        .site-header { view-transition-name: header; }
+        .m-bar { view-transition-name: m-bar; }
+        ::view-transition-group(hero) {
+          animation-duration: 0.7s;
+          animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+        }
+        ::view-transition-old(hero),
+        ::view-transition-new(hero) {
+          height: 100%;
+          object-fit: cover;
+        }
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation-duration: 0.45s;
+        }
+        @media (hover: hover) {
+          [data-motion='e'] .projects .row {
+            transition: opacity 0.45s ease;
+          }
+          [data-motion='e'] .projects:has(.row:hover) .row:not(:hover) {
+            opacity: 0.25;
+          }
+          [data-motion='e'] .projects .row .label {
+            transition: transform 0.45s var(--m-ease), color 0.45s ease;
+          }
+          [data-motion='e'] .projects .row:hover .label {
+            transform: translateX(8px);
+            color: #111;
+          }
+        }
+        [data-motion='e'] :is(.row, figure, .intro, .about > *).m-t {
+          opacity: 0;
+          transition: opacity 0.9s ease;
+        }
+        [data-motion='e'] :is(.row, figure, .intro, .about > *).m-in {
+          opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          ::view-transition-group(*),
+          ::view-transition-old(*),
+          ::view-transition-new(*) {
+            animation: none !important;
+          }
+        }
+
+        /* ---------- switcher bar (not part of the design) ---------- */
+        .m-bar {
+          position: fixed;
+          left: 50%;
+          bottom: 20px;
+          transform: translateX(-50%);
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          padding: 6px 8px;
+          background: #ff4d00;
+          color: #fff;
+          border-radius: 999px;
+          font: 13px/1 system-ui, sans-serif;
+          box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+          cursor: auto;
+        }
+        .m-bar span {
+          padding: 0 10px;
+          white-space: nowrap;
+        }
+        .m-bar button {
+          all: unset;
+          cursor: pointer;
+          width: 28px;
+          height: 28px;
+          display: grid;
+          place-items: center;
+          border-radius: 50%;
+          font-size: 18px;
+        }
+        .m-bar button:hover {
+          background: rgba(255, 255, 255, 0.2);
+        }
+      </style>
+    </>
+  )
+}
