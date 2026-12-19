@@ -30,7 +30,7 @@ const projects = await getProjects();
               class="ph"
               src={p.coverPhoto}
               alt={p.title.lt}
-              loading={i === 0 ? "eager" : "lazy"}
+              loading={i === 0 ? 'eager' : 'lazy'}
               widths={[480, 800, 1200, 1600]}
               sizes="(min-width: 1440px) 792px, 55vw"
             />
@@ -43,6 +43,11 @@ const projects = await getProjects();
     }
   </ol>
 </BaseLayout>
+
+<script>
+  import { initCategoryFilter } from '../scripts/category-filter';
+  initCategoryFilter();
+</script>
 
 <style>
   .projects {
