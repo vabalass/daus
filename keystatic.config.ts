@@ -23,9 +23,21 @@ export const categoryOptions = [
   { label: 'Komerciniai', value: 'komerciniai' },
 ] as const;
 
+// Storage (ADR-0001): `npm run dev` edits files in the working tree with no
+// login; any production build (Vercel, `astro build`/`preview`) uses Keystatic
+// Cloud, so the editor logs in by email and every save is a commit on GitHub.
+// `?.` keeps the file importable from plain Node scripts, where import.meta.env
+// is undefined (they then get local mode, which is what createReader uses anyway).
+const isProduction = import.meta.env?.PROD === true;
+
+// DEVELOPER: replace with the "team/project" id shown on your Keystatic Cloud
+// project page (docs/setup-vercel-keystatic.md, step 3). Until then the
+// production editor cannot log in; the public site builds fine either way.
+const KEYSTATIC_CLOUD_PROJECT = 'TEAM/daus';
+
 export default config({
-  // Local storage for now; Keystatic Cloud is configured separately (ADR-0001).
-  storage: { kind: 'local' },
+  storage: isProduction ? { kind: 'cloud' } : { kind: 'local' },
+  cloud: { project: KEYSTATIC_CLOUD_PROJECT },
   ui: {
     brand: { name: 'DAUS' },
     navigation: {
