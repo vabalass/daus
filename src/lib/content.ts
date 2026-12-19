@@ -42,6 +42,8 @@ export interface Project {
   architects: Localized;
   description: Localized;
   coverPhoto: ImageMetadata;
+  /** Cover photo shown in colour in the Project list (otherwise greyscale until hover). */
+  coverPhotoColour: boolean;
   sitePlan: ImageMetadata | null;
   gallery: GalleryImage[];
 }
@@ -145,6 +147,7 @@ async function toProject(slug: string, e: ProjectEntry): Promise<Omit<Project, '
     architects: { lt: e.architects_lt, en: e.architects_en },
     description: { lt: e.description_lt, en: e.description_en },
     coverPhoto,
+    coverPhotoColour: e.cover_photo_colour,
     sitePlan,
     gallery: gallery.filter((g): g is GalleryImage => g !== null),
   };

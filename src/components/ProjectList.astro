@@ -35,7 +35,7 @@ const sitePlanAlt = { lt: 'Situacijos schema', en: 'Site plan' }[lang];
               )}
             </div>
             <Image
-              class="ph"
+              class:list={['ph', { colour: p.coverPhotoColour }]}
               src={p.coverPhoto}
               alt={p.title[lang]}
               loading={i === 0 ? 'eager' : 'lazy'}
@@ -90,7 +90,7 @@ const sitePlanAlt = { lt: 'Situacijos schema', en: 'Site plan' }[lang];
     max-width: 100%;
     max-height: 380px;
   }
-  /* Cover photo: 3:2, greyscale, colour on hover/focus. */
+  /* Cover photo: 3:2, greyscale (unless flagged colour), colour on hover/focus. */
   .ph {
     width: 100%;
     height: auto;
@@ -100,6 +100,7 @@ const sitePlanAlt = { lt: 'Situacijos schema', en: 'Site plan' }[lang];
     filter: grayscale(1);
     transition: filter 0.5s ease;
   }
+  .ph.colour,
   .row:hover .ph,
   .row:focus-visible .ph {
     filter: none;

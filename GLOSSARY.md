@@ -27,6 +27,11 @@ _Avoid_: Type, tag
 The one photo that represents a **Project** in the **Project list**.
 _Avoid_: Thumbnail, hero image
 
+**Colour cover photo** (Spalvota nuotrauka sąraše):
+A **Cover photo** the owner chose to show in colour in the **Project list**; all
+others are greyscale until hovered.
+_Avoid_: Colour flag, highlight
+
 **Site plan** (Situacijos schema):
 An optional drawing showing where a **Project** sits in the city; shown beside the
 **Cover photo** in the **Project list**. When missing, the space stays empty.

@@ -112,6 +112,13 @@ export default config({
           ...imageDir,
           validation: { isRequired: true },
         }),
+        cover_photo_colour: fields.checkbox({
+          label: 'Spalvota nuotrauka sąraše',
+          description:
+            'Jei pažymėta, nuotrauka sąraše rodoma spalvota; kitaip – nespalvota, ' +
+            'spalvota tik užvedus pelę.',
+          defaultValue: false,
+        }),
         site_plan: fields.image({
           label: 'Situacijos schema',
           description:

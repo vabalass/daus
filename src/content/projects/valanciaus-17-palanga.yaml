@@ -11,6 +11,7 @@ architects_en: ''
 description_lt: '15 butų gyvenamojo namo projektas Valančiaus g. 17, Palangoje. Užsakovas: UAB "Mabilta". Komplekso nr. R-00-04-DP.'
 description_en: ''
 cover_photo: /src/assets/projects/valanciaus-17-palanga/cover_photo.jpg
+cover_photo_colour: true
 site_plan: /src/assets/projects/valanciaus-17-palanga/site_plan.jpg
 gallery:
   - image: /src/assets/projects/valanciaus-17-palanga/gallery/0/image.jpg
