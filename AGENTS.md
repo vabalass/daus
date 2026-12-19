@@ -16,8 +16,10 @@ removed (it is in git history; do not restore it unless asked).
 
 ## Content
 
-Content is edited in Keystatic (`keystatic.config.ts`, local storage mode;
-admin at `/keystatic` under `npm run dev`). Vocabulary: `GLOSSARY.md`.
+Content is edited in Keystatic (`keystatic.config.ts`; admin at `/keystatic`).
+Storage follows the build: local files under `npm run dev`, Keystatic Cloud
+in any production build (ADR-0001; setup in `docs/setup-vercel-keystatic.md`).
+Vocabulary: `GLOSSARY.md`.
 
 - `src/content/projects/<slug>.yaml`: one **Project** per file; the slug is
   the file name and the page address, fixed at creation. Text fields have
