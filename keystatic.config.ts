@@ -35,7 +35,7 @@ const isProduction = import.meta.env?.PROD === true;
 // DEVELOPER: replace with the "team/project" id shown on your Keystatic Cloud
 // project page (docs/setup-vercel-keystatic.md, step 3). Until then the
 // production editor cannot log in; the public site builds fine either way.
-const KEYSTATIC_CLOUD_PROJECT = 'TEAM/daus';
+const KEYSTATIC_CLOUD_PROJECT = 'vabalas/daus';
 
 export default config({
   storage: isProduction ? { kind: 'cloud' } : { kind: 'local' },
