@@ -54,6 +54,23 @@ Archivo Narrow, black & white.
 `ideas/backlog.md` for open content, design and build tasks. Add new ideas
 there; check it before implementing a feature.
 
+## Workflow: pull requests merge themselves
+
+The site owner cannot review or merge pull requests, and a change that is not
+merged never reaches the live site. So for every change:
+
+1. Work on a new branch from `main` and open a pull request (`gh pr create`).
+2. Wait for the checks to finish: `gh pr checks <n> --watch` (Vercel preview
+   build, GitGuardian). There is no other test suite; `npm run build` locally
+   first.
+3. If every check passes, merge it yourself straight away:
+   `gh pr merge <n> --squash --delete-branch`. Vercel then deploys `main` to the
+   live site in about a minute.
+4. If a check fails, fix it on the same branch and repeat. Never merge a red PR.
+
+Do not leave a PR open waiting for review unless the person you are working with
+explicitly asks for that.
+
 ## Agent skills
 
 ### Issue tracker
