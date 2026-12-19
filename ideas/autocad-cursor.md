@@ -41,8 +41,8 @@ or decoration. It suits the black & white, minimal design.
 
 ## Decision
 
-A large plus that follows the mouse: 1px arms 60px long on each side (finite, not
-across the whole window) and a 9px pickbox in the centre, near-black at 35%
+A large plus that follows the mouse: 1px arms 40px long on each side (finite, not
+across the whole window) and a 7px pickbox in the centre, near-black at 35%
 opacity. The pickbox fills in over links and buttons. Script overlay
 (`requestAnimationFrame` + `transform`, no easing), `pointer-events: none`, only
 on `(hover: hover) and (pointer: fine)`, never under `/keystatic`; I-beam kept in
@@ -51,3 +51,6 @@ inputs.
 History: full-window hairlines were too much; a small 25px CSS cursor plus was
 too small. CSS cursors can't reliably be this large (browsers cap/block cursors
 over 32–128px), hence the overlay.
+
+Later (Dec 2026) shrunk by a third on request: arms 60px → 40px, pickbox 9px → 7px
+(odd size so it stays centred on the 1px lines).
