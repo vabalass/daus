@@ -21,17 +21,20 @@ Astro 7 runs `npm run dev` as a background server: stop it with
 - `src/layouts/BaseLayout.astro`: page shell with header, `<main>` and footer
 - `src/components/`: `Header.astro`, `Footer.astro`
 - `src/styles/global.css`: colours, font, and the shared `.container` / `.grid` classes
-- `src/lib/site.ts`: studio description and contacts (placeholders until Site settings exist)
+- `src/lib/site.ts`: studio description and contacts for the header and footer (from Site settings)
 
 The Archivo Narrow font comes from `@fontsource/archivo-narrow` and is served
 from the site itself (no Google Fonts).
 
 ## Content and design references
 
-- `data/projects.json`: project data (LT/EN fields, ordered as on the site)
-- `data/images/<slug>/`: the original full-page images from the PDF and
-  `crops/` with individual photos (`p*.jpg`) and drawings (`d*.jpg`)
-- `docs/audrius_cv_projects.pdf`: original source document (CV + 27-project index)
+- `keystatic.config.ts`: content model (Projects, Project order, Site settings);
+  the editor runs at http://127.0.0.1:4321/keystatic under `npm run dev`
+- `src/content/`: content files (YAML) written by Keystatic
+- `src/assets/projects/<slug>/`: Project images (cover photo, site plan, gallery)
+- `src/lib/content.ts`: the only way pages read content; fails the build on invalid content
+- `docs/audrius_cv_projects.pdf`: original source document (CV + 27-project index);
+  `docs/pdf-pages/`: a render of each project's PDF page
 - `docs/implementation-plan.md`, `GLOSSARY.md`, `docs/adr/`: plan, vocabulary, decisions
 - Design: Claude design canvas "DAUS portfolio design"
   (https://claude.ai/artifact/WLWQ8yKv55aPPwidBhFvMY)

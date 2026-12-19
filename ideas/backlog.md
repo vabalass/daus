@@ -27,5 +27,5 @@ Smaller ideas and open decisions collected while reviewing the design
 
 - [ ] The end year in "Vilnius · 1996–2026" should update to the current year
       automatically.
-- [ ] `data/projects.json`: switch `cover_drawing` from floor plans to the site
-      plans used in the list.
+- [x] Use the site plans (not floor plans) in the list: done in the Keystatic
+      migration (`site_plan` field).

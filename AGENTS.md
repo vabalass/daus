@@ -16,21 +16,25 @@ removed (it is in git history; do not restore it unless asked).
 
 ## Content
 
-- `data/projects.json`: array of projects in display order. Fields:
-  `slug`, `order`, `is_published`, `title_lt/en`, `year`, `location_lt/en`,
-  `architects_lt/en`, `description_lt/en`, `images[]` (`file`, `type`
-  photo|drawing, `caption_lt/en`, `order`), `cover_photo`, `cover_drawing`
-  (null if none), `missing` (e.g. `["drawing"]`). English fields are mostly empty.
-- Every project in the list must show a photo AND a drawing. Where
-  `cover_drawing` is null, the design shows a "Brėžinys — trūksta" box until
-  the owner supplies one (currently Maudyklos and SBA).
-- `data/images/<slug>/<slug>-page.png`: full render of the project's PDF page
-  (composite). `crops/p*.jpg` = individual photos, `crops/d*.jpg` = drawings,
-  cropped by hand from those pages for the design mockups.
-- `docs/audrius_cv_projects.pdf`: original source. It uses a broken subset
-  font; metadata was transcribed by hand. Don't attempt OCR/auto-cropping
-  unless asked.
-- The site owner will later supply proper individual photos.
+Content is edited in Keystatic (`keystatic.config.ts`, local storage mode;
+admin at `/keystatic` under `npm run dev`). Vocabulary: `GLOSSARY.md`.
+
+- `src/content/projects/<slug>.yaml`: one **Project** per file; the slug is
+  the file name and the page address, fixed at creation. Text fields have
+  `_lt`/`_en` variants; English is mostly empty.
+- `src/content/project-order.yaml`: **Project order** (list of slugs).
+  `src/content/site-settings.yaml`: **Site settings**.
+- `src/assets/projects/<slug>/`: `cover_photo.*`, `site_plan.*` (optional;
+  missing for Maudyklos and SBA, leave the space empty), `gallery/<n>/image.*`.
+  The current images are crops of the PDF pages; the owner will supply proper
+  photos.
+- Pages read content only through `src/lib/content.ts` (`getProjects`,
+  `getSiteSettings`, `getCategories`), never the YAML or the Reader directly.
+  It checks content and fails the build on errors (required fields, missing
+  image files, Project order naming a missing slug).
+- `docs/audrius_cv_projects.pdf`: original source, `docs/pdf-pages/`: a render
+  of each project's PDF page. The PDF uses a broken subset font; metadata was
+  transcribed by hand. Don't attempt OCR/auto-cropping unless asked.
 
 ## Design
 
