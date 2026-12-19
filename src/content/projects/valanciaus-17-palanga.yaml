@@ -1,0 +1,31 @@
+title: 15 butų gyvenamasis namas, Valančiaus g. 17
+title_en: ''
+short_label_lt: Gyvenamasis namas Valančiaus g. 17 Palanga
+short_label_en: ''
+category: gyvenamieji
+location_lt: Palanga
+location_en: ''
+years: 2001-2003
+architects_lt: Arch. E. Neniškis, Arch. A. Žalneravičius, Arch. PV R. Liola, Arch. PDV S. Misevičius.
+architects_en: ''
+description_lt: '15 butų gyvenamojo namo projektas Valančiaus g. 17, Palangoje. Užsakovas: UAB "Mabilta". Komplekso nr. R-00-04-DP.'
+description_en: ''
+cover_photo: /src/assets/projects/valanciaus-17-palanga/cover_photo.jpg
+site_plan: /src/assets/projects/valanciaus-17-palanga/site_plan.jpg
+gallery:
+  - image: /src/assets/projects/valanciaus-17-palanga/gallery/0/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/valanciaus-17-palanga/gallery/1/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/valanciaus-17-palanga/gallery/2/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/valanciaus-17-palanga/gallery/3/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/valanciaus-17-palanga/gallery/4/image.jpg
+    caption_lt: ''
+    caption_en: ''
+published: true

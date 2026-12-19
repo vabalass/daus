@@ -1,0 +1,31 @@
+title: Bernardo šiltnamis
+title_en: ''
+short_label_lt: Šiltnamis Valakampiai Vilnius
+short_label_en: ''
+category: gyvenamieji
+location_lt: Valakampiai, Vilnius
+location_en: ''
+years: ''
+architects_lt: Arch. A. Žalneravičius.
+architects_en: ''
+description_lt: Nedidelis mažabutis, panardintas į Valakampių pušyną. Kvadratiniai metrai „ant vištos kojos“ - daug gembių. Kiekvienas terasa-kiemelis žemėje, ant stogo turi po butą. Šiltnamis - būsto tipas tarp daugiabučio ir vienbučio namo, su visais pastarųjų privalumais.
+description_en: ''
+cover_photo: /src/assets/projects/bernardo-siltnamis/cover_photo.jpg
+site_plan: /src/assets/projects/bernardo-siltnamis/site_plan.jpg
+gallery:
+  - image: /src/assets/projects/bernardo-siltnamis/gallery/0/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/bernardo-siltnamis/gallery/1/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/bernardo-siltnamis/gallery/2/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/bernardo-siltnamis/gallery/3/image.jpg
+    caption_lt: ''
+    caption_en: ''
+  - image: /src/assets/projects/bernardo-siltnamis/gallery/4/image.jpg
+    caption_lt: ''
+    caption_en: ''
+published: true
