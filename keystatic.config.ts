@@ -4,7 +4,9 @@ import { collection, config, fields, singleton } from '@keystatic/core';
  * Keystatic content model. Vocabulary: GLOSSARY.md.
  * Editor labels are Lithuanian; field keys are English with _lt/_en suffixes.
  * Content is read at build time by src/lib/content.ts, which also enforces the
- * rules Keystatic cannot express (Category chosen, Project order slugs exist).
+ * rules Keystatic cannot express (Category chosen, Project order slugs exist)
+ * by leaving the offending item off the site with a build-log warning; content
+ * mistakes never fail the build.
  */
 
 // Images must live under src/ so Astro can optimise them. The stored value is
@@ -64,7 +66,8 @@ export default config({
             description:
               'Sukuriamas automatiškai iš pavadinimo, kai projektas kuriamas. ' +
               'NEKEISKITE jo vėliau (ir nespauskite „Regenerate“): pasikeitus adresui, ' +
-              'senos nuorodos nustos veikti, o projektas dings iš projektų tvarkos.',
+              'senos nuorodos nustos veikti, o projektas iš savo vietos projektų tvarkoje ' +
+              'persikels į sąrašo galą.',
             validation: {
               pattern: {
                 regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
@@ -86,8 +89,10 @@ export default config({
           description: 'Type, address, city, no commas.',
         }),
         category: fields.select({
-          label: 'Kategorija',
-          description: 'Pagal ją filtruojamas projektų sąrašas. Būtina pasirinkti.',
+          label: 'Kategorija (privaloma)',
+          description:
+            'Pagal ją filtruojamas projektų sąrašas. Būtina pasirinkti: ' +
+            'paskelbtas projektas be kategorijos svetainėje nerodomas.',
           options: [{ label: '— pasirinkite —', value: '' }, ...categoryOptions],
           defaultValue: '',
         }),
@@ -132,8 +137,11 @@ export default config({
         ),
         published: fields.checkbox({
           label: 'Paskelbtas',
-          description: 'Išjunkite, kad projektas būtų paslėptas svetainėje (neištrinamas).',
-          defaultValue: true,
+          description:
+            'Pažymėkite, kai projektas užpildytas, kad jis būtų rodomas svetainėje. ' +
+            'Išjunkite, kad paslėptumėte (neištrinamas). Paskelbtas projektas be ' +
+            'pavadinimo, trumpo užrašo, kategorijos ar pagrindinės nuotraukos nerodomas.',
+          defaultValue: false,
         }),
       },
     }),
@@ -154,7 +162,8 @@ export default config({
             label: 'Projektai',
             description:
               'Tempkite, kad pakeistumėte tvarką sąraše; numeris = vieta sąraše. ' +
-              'Projektai, kurių čia nėra, rodomi sąrašo gale.',
+              'Projektai, kurių čia nėra, rodomi sąrašo gale. Ištrinto ar pervadinto ' +
+              'projekto įrašas čia praleidžiamas; jį pašalinkite.',
             itemLabel: (props) => props.value ?? 'Pasirinkite projektą',
           },
         ),
