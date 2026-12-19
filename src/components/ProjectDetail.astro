@@ -52,7 +52,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
             src={image}
             alt={caption[lang]}
             widths={[800, 1200, 1800]}
-            sizes="(min-width: 1440px) 830px, 60vw"
+            sizes="(min-width: 1440px) 830px, (max-width: 760px) calc(100vw - 48px), 60vw"
             class={image.height > image.width ? 'tall' : 'wide'}
           />
         </div>
@@ -159,5 +159,60 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     flex-direction: column;
     justify-content: center;
     min-width: 0;
+  }
+  /*
+   * Phone: one column. Atgal left / Kitas right with 44px touch targets;
+   * title (on one line), then meta, then description; each figure is
+   * number, image, caption.
+   */
+  @media (max-width: 760px) {
+    .project-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    .project-nav.bottom {
+      margin-top: 80px;
+    }
+    .project-nav > span {
+      display: none;
+    }
+    .nav-link {
+      padding: 12px 0;
+    }
+    .intro {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 64px 0 80px;
+    }
+    .intro-meta {
+      position: static;
+    }
+    .intro-meta .number {
+      top: 32px;
+    }
+    .intro h1 {
+      order: -1;
+      width: auto;
+    }
+    .gallery {
+      gap: 64px;
+    }
+    figure {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .figure-number .number {
+      position: static;
+    }
+    .figure-image img.tall {
+      max-height: 80vh;
+    }
+    figcaption .words {
+      width: auto;
+    }
   }
 </style>
