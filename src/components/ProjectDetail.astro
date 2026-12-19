@@ -25,12 +25,6 @@ const meta = [project.location[lang], project.years, project.architects[lang]].f
 const number = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<nav class="grid project-nav" aria-label={ui.nav}>
-  <a class="nav-link" href={ui.list}>{ui.back}</a>
-  <span></span>
-  <a class="nav-link next" href={ui.project(next.slug)}>{ui.next}</a>
-</nav>
-
 <section class="grid intro">
   <div class="intro-meta">
     <span class="number" aria-hidden="true">{project.number}</span>
@@ -62,15 +56,15 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   }
 </div>
 
-<nav class="grid project-nav bottom" aria-label={ui.nav}>
+<nav class="grid project-nav" aria-label={ui.nav}>
   <a class="nav-link" href={ui.list}>{ui.back}</a>
+  <span></span>
+  <a class="nav-link next" href={ui.project(next.slug)}>{ui.next}</a>
 </nav>
 
 <style>
+  /* Atgal / Kitas sit only below the gallery. */
   .project-nav {
-    margin-top: 56px;
-  }
-  .project-nav.bottom {
     margin-top: 160px;
   }
   .nav-link {
@@ -169,9 +163,6 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     .project-nav {
       display: flex;
       justify-content: space-between;
-      margin-top: 16px;
-    }
-    .project-nav.bottom {
       margin-top: 80px;
     }
     .project-nav > span {
