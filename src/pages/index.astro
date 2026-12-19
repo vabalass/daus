@@ -22,7 +22,7 @@ const projects = await getProjects();
                   src={p.sitePlan}
                   alt={`Situacijos schema — ${p.title.lt}`}
                   widths={[300, 600]}
-                  sizes="(min-width: 1440px) 297px, 21vw"
+                  sizes="(min-width: 1440px) 297px, (max-width: 760px) calc(50vw - 24px), 21vw"
                 />
               )}
             </div>
@@ -32,7 +32,7 @@ const projects = await getProjects();
               alt={p.title.lt}
               loading={i === 0 ? 'eager' : 'lazy'}
               widths={[480, 800, 1200, 1600]}
-              sizes="(min-width: 1440px) 792px, 55vw"
+              sizes="(min-width: 1440px) 792px, (max-width: 760px) calc(100vw - 48px), 55vw"
             />
             <div class="label-cell">
               <p class="label">{p.shortLabel.lt}</p>
@@ -112,5 +112,50 @@ const projects = await getProjects();
     margin: 0;
     width: min-content;
     color: var(--grey);
+  }
+  /* Touch screens have no hover: show photos in colour. */
+  @media (hover: none) {
+    .ph {
+      filter: none;
+    }
+  }
+  /*
+   * Phone: photo, short label (wrapping normally), site plan below at most
+   * half width / 140px. The plan cell dissolves so its plan and number join
+   * the row; the faint number sits above the photo.
+   */
+  @media (max-width: 760px) {
+    .projects {
+      padding-top: 16px;
+    }
+    .row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 40px 0;
+    }
+    .plan-cell {
+      display: contents;
+    }
+    .num {
+      top: 22px;
+    }
+    .ph {
+      order: 1;
+    }
+    .label-cell {
+      order: 2;
+    }
+    .label {
+      width: auto;
+    }
+    .plan {
+      order: 3;
+      align-self: flex-start;
+      max-width: 50%;
+      max-height: 140px;
+      margin-top: 8px;
+    }
   }
 </style>
