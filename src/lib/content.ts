@@ -2,10 +2,13 @@
  * Build-time content reading (Keystatic Reader API, node fs; never import in
  * client scripts). Vocabulary: GLOSSARY.md.
  *
- * All content is loaded and checked once per build. Any page that renders the
- * header or footer therefore fails the build when content is invalid:
- * a Published Project without Title, Short label, Category or Cover photo, an
- * image path with no file, or a Project order entry naming a missing Project.
+ * Content mistakes never fail the build; the item is left out and a warning
+ * (Lithuanian, prefixed "[Turinys]") is printed in the build log instead:
+ * - a Published Project without Title, Short label, Category or Cover photo, or
+ *   whose Cover photo file is missing or unsupported: the Project is skipped;
+ * - a missing or unsupported Site plan or gallery image: that image is skipped;
+ * - a Project order entry naming a missing Project: the entry is skipped.
+ * Only missing Site settings still fail the build.
  */
 import type { ImageMetadata } from 'astro';
 import { createReader } from '@keystatic/core/reader';
@@ -62,22 +65,37 @@ const ALL_CATEGORIES: Category[] = categoryOptions.map((o) => ({
 }));
 
 // Keys are exactly the values Keystatic stores (publicPath + file name).
+// Lower- and upper-case extensions: cameras save e.g. "IMG_0001.JPG".
 const imageFiles = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/projects/**/*.{jpg,jpeg,png,webp,avif,gif,svg}',
+  '/src/assets/projects/**/*.{jpg,jpeg,png,webp,avif,gif,svg,JPG,JPEG,PNG,WEBP,AVIF,GIF,SVG}',
 );
+const SUPPORTED_IMAGE = /\.(jpe?g|png|webp|avif|gif|svg)$/i;
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
-class ContentError extends Error {
-  constructor(message: string) {
-    super(`Turinio klaida: ${message}`);
-    this.name = 'ContentError';
-  }
+/**
+ * Content mistakes saved from the editor must not fail the build (the owner
+ * cannot see build logs and every later deploy would fail too). The offending
+ * item is left out and a warning is printed in the build log instead.
+ */
+function warn(message: string): void {
+  console.warn(`[Turinys] ${message}`);
 }
 
-async function loadImage(path: string, where: string): Promise<ImageMetadata> {
+/** The image at `path`, or null (with a warning) when it cannot be used. */
+async function loadImage(path: string, where: string): Promise<ImageMetadata | null> {
+  if (!SUPPORTED_IMAGE.test(path)) {
+    warn(
+      `${where}: nepalaikomas paveikslėlio formatas (${path}). ` +
+        'Įkelkite JPG, PNG, WebP, AVIF, GIF arba SVG failą.',
+    );
+    return null;
+  }
   const load = imageFiles[path];
-  if (!load) throw new ContentError(`${where}: paveikslėlio failas nerastas (${path})`);
+  if (!load) {
+    warn(`${where}: paveikslėlio failas nerastas (${path})`);
+    return null;
+  }
   return (await load()).default;
 }
 
@@ -86,8 +104,10 @@ const isCategory = (value: string): value is CategoryValue =>
 
 type ProjectEntry = NonNullable<Awaited<ReturnType<typeof reader.collections.projects.read>>>;
 
-async function toProject(slug: string, e: ProjectEntry, number: string): Promise<Project> {
-  const where = `projektas „${slug}“`;
+/** The Published Project, or null (with a warning) when it cannot be shown. */
+async function toProject(slug: string, e: ProjectEntry): Promise<Omit<Project, 'number'> | null> {
+  const where = `Projektas „${slug}“`;
+  const skipped = 'nerodomas svetainėje';
   const missing = [
     !e.title.trim() && 'Pavadinimas (LT)',
     !e.short_label_lt.trim() && 'Trumpas užrašas (LT)',
@@ -95,11 +115,28 @@ async function toProject(slug: string, e: ProjectEntry, number: string): Promise
     !e.cover_photo && 'Pagrindinė nuotrauka',
   ].filter(Boolean);
   if (missing.length > 0 || !isCategory(e.category) || !e.cover_photo) {
-    throw new ContentError(`${where} paskelbtas, bet neužpildyta: ${missing.join(', ')}`);
+    warn(`${where} paskelbtas, bet neužpildyta: ${missing.join(', ')}; ${skipped}.`);
+    return null;
   }
+  const coverPhoto = await loadImage(e.cover_photo, `${where}, pagrindinė nuotrauka`);
+  if (!coverPhoto) {
+    warn(`${where}: be pagrindinės nuotraukos ${skipped}.`);
+    return null;
+  }
+  const sitePlan = e.site_plan ? await loadImage(e.site_plan, `${where}, situacijos schema`) : null;
+  const gallery = await Promise.all(
+    e.gallery.map(async (g, i) => {
+      const at = `${where}, galerijos ${i + 1}-as paveikslėlis`;
+      if (!g.image) {
+        warn(`${at} tuščias; praleidžiamas.`);
+        return null;
+      }
+      const image = await loadImage(g.image, at);
+      return image && { image, caption: { lt: g.caption_lt, en: g.caption_en } };
+    }),
+  );
   return {
     slug,
-    number,
     title: { lt: e.title, en: e.title_en },
     shortLabel: { lt: e.short_label_lt, en: e.short_label_en },
     category: e.category,
@@ -107,17 +144,9 @@ async function toProject(slug: string, e: ProjectEntry, number: string): Promise
     years: e.years,
     architects: { lt: e.architects_lt, en: e.architects_en },
     description: { lt: e.description_lt, en: e.description_en },
-    coverPhoto: await loadImage(e.cover_photo, where),
-    sitePlan: e.site_plan ? await loadImage(e.site_plan, where) : null,
-    gallery: await Promise.all(
-      e.gallery.map(async (g, i) => {
-        if (!g.image) throw new ContentError(`${where}: galerijos ${i + 1}-as paveikslėlis tuščias`);
-        return {
-          image: await loadImage(g.image, where),
-          caption: { lt: g.caption_lt, en: g.caption_en },
-        };
-      }),
-    ),
+    coverPhoto,
+    sitePlan,
+    gallery: gallery.filter((g): g is GalleryImage => g !== null),
   };
 }
 
@@ -130,24 +159,27 @@ async function loadProjects(): Promise<Project[]> {
   for (const slug of order) {
     if (!slug) continue;
     if (!bySlug.has(slug)) {
-      throw new ContentError(
-        `„Projektų tvarka“ nurodo projektą „${slug}“, kurio nėra. ` +
-          'Ar buvo pakeistas projekto puslapio adresas? Pataisykite projektų tvarką.',
+      warn(
+        `„Projektų tvarka“ nurodo projektą „${slug}“, kurio nėra (ištrintas arba pakeistas ` +
+          'puslapio adresas); šis įrašas praleidžiamas. Pataisykite projektų tvarką.',
       );
+      continue;
     }
     if (!listed.includes(slug)) listed.push(slug);
   }
   const unlisted = [...bySlug.keys()].filter((s) => !listed.includes(s)).sort();
 
   const published = [...listed, ...unlisted].filter((slug) => bySlug.get(slug)!.published);
-  return Promise.all(
-    published.map((slug, i) => toProject(slug, bySlug.get(slug)!, String(i + 1).padStart(2, '0'))),
-  );
+  const projects = await Promise.all(published.map((slug) => toProject(slug, bySlug.get(slug)!)));
+  // Numbers are given after skipping, so the list stays 01, 02, 03, ...
+  return projects
+    .filter((p) => p !== null)
+    .map((p, i) => ({ ...p, number: String(i + 1).padStart(2, '0') }));
 }
 
 async function loadSiteSettings(): Promise<SiteSettings> {
   const s = await reader.singletons.siteSettings.read();
-  if (!s) throw new ContentError('nėra „Svetainės nustatymų“ (src/content/site-settings.yaml)');
+  if (!s) throw new Error('Turinio klaida: nėra „Svetainės nustatymų“ (src/content/site-settings.yaml)');
   return {
     description: { lt: s.description_lt, en: s.description_en },
     email: s.email,
@@ -156,14 +188,26 @@ async function loadSiteSettings(): Promise<SiteSettings> {
   };
 }
 
-// Loaded once per build and shared by every page.
-let content: Promise<{ projects: Project[]; settings: SiteSettings }> | undefined;
-function load() {
-  content ??= Promise.all([loadProjects(), loadSiteSettings()]).then(([projects, settings]) => ({
-    projects,
-    settings,
-  }));
-  return content;
+type Content = { projects: Project[]; settings: SiteSettings };
+
+async function loadContent(): Promise<Content> {
+  const [projects, settings] = await Promise.all([loadProjects(), loadSiteSettings()]);
+  return { projects, settings };
+}
+
+// A build loads content once and shares it between pages. `npm run dev` reads
+// it afresh on every call so edits saved in the local editor show on reload.
+// A failed load is not kept, so the next call tries again.
+let cached: Promise<Content> | undefined;
+function load(): Promise<Content> {
+  if (import.meta.env.DEV) return loadContent();
+  if (!cached) {
+    cached = loadContent();
+    cached.catch(() => {
+      cached = undefined;
+    });
+  }
+  return cached;
 }
 
 /**

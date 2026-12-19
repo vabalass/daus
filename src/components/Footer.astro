@@ -1,5 +1,8 @@
 ---
-import { siteSettings, telHref } from '../lib/site';
+import { getSiteSettings } from '../lib/content';
+import { telHref } from '../lib/site';
+
+const siteSettings = await getSiteSettings();
 
 const year = new Date().getFullYear(); // build year
 ---
