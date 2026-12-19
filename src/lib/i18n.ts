@@ -27,8 +27,14 @@ export function projectPath(lang: Lang, slug: string): string {
   return lang === 'en' ? `/en/projects/${slug}/` : `/projektai/${slug}/`;
 }
 
+/** About page: "/apie/" or "/en/about/". */
+export function aboutPath(lang: Lang): string {
+  return lang === 'en' ? '/en/about/' : '/apie/';
+}
+
 /** The same page in the other language; the list for any other address. */
 export function equivalentPath(pathname: string, lang: Lang): string {
+  if (/^\/(?:apie|en\/about)\/?$/.test(pathname)) return aboutPath(lang);
   const slug = pathname.match(/^\/(?:projektai|en\/projects)\/([^/]+)\/?$/)?.[1];
   return slug ? projectPath(lang, slug) : listPath(lang);
 }
