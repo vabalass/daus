@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "maudyklos-5c-elniakampis",
+    "order": 0,
+    "is_published": true,
+    "title_lt": "Daugiabutis gyv. namas, Maudyklos g. 5c (Elniakampio 6)",
+    "title_en": null,
+    "year": "2006-2012",
+    "location_lt": "Vilnius",
+    "location_en": null,
+    "architects_lt": "Arch. PV G. Stackevičius, Arch. PDV A. Žalneravičius, Arch. A. Kudlaitė, Arch. R. Biliūnaitė, Arch. V. Buinevičius.",
+    "architects_en": null,
+    "description_lt": "Detalusis planas ir daugiabutis gyvenamasis namas Maudyklos g. 5c, (Elniakampio 6) Vilniuje. Užsakovas: J. Lisovskaja, E. Lisovskij, J. Mironis. Projektuotojas: UAB Exprometa, i.į Minimali alternatyva (mina). Komplekso nr. 04-01-00-TP.",
+    "description_en": null,
+    "images": [
+      {
+        "file": "images/maudyklos-5c-elniakampis/maudyklos-5c-elniakampis-page.png",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": null,
+        "order": 0,
+        "note": "Full render of the project's PDF page (composite, not an individual photo)."
+      }
+    ]
+  },
+  {
+    "slug": "rasu-39-vilnius",
+    "order": 1,
+    "is_published": true,
+    "title_lt": "Gamybinio pastato rekonstrukcija, Rasų g. 39",
+    "title_en": null,
+    "year": "2005-2007",
+    "location_lt": "Vilnius",
+    "location_en": null,
+    "architects_lt": "Arch. PV/PDV A. Žalneravičius.",
+    "architects_en": null,
+    "description_lt": "Gamybinio pastato rekonstrukcija, įrengiant administracines patalpas. Užsakovas: UAB \"ADAMPOLIS\" įg. \"MAN\" atstovas, Rasų g. 39, Vilnius. Komplekso nr. 00-01A.",
+    "description_en": null,
+    "images": [
+      {
+        "file": "images/rasu-39-vilnius/rasu-39-vilnius-page.png",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": null,
+        "order": 0,
+        "note": "Full render of the project's PDF page (composite, not an individual photo)."
+      }
+    ]
+  },
+  {
+    "slug": "valanciaus-17-palanga",
+    "order": 2,
+    "is_published": true,
+    "title_lt": "15 butų gyvenamasis namas, Valančiaus g. 17",
+    "title_en": null,
+    "year": "2001-2003",
+    "location_lt": "Palanga",
+    "location_en": null,
+    "architects_lt": "Arch. E. Neniškis, Arch. A. Žalneravičius, Arch. PV R. Liola, Arch. PDV S. Misevičius.",
+    "architects_en": null,
+    "description_lt": "15 butų gyvenamojo namo projektas Valančiaus g. 17, Palangoje. Užsakovas: UAB \"Mabilta\". Komplekso nr. R-00-04-DP.",
+    "description_en": null,
+    "images": [
+      {
+        "file": "images/valanciaus-17-palanga/valanciaus-17-palanga-page.png",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": null,
+        "order": 0,
+        "note": "Full render of the project's PDF page (composite, not an individual photo)."
+      }
+    ]
+  },
+  {
+    "slug": "raitininku-2-vilnius",
+    "order": 3,
+    "is_published": true,
+    "title_lt": "Daugiabutis su komercinėmis patalpomis, Raitininkų g. 2",
+    "title_en": null,
+    "year": "2001-2003",
+    "location_lt": "Vilnius (Sporto g.)",
+    "location_en": null,
+    "architects_lt": "Arch. V. Kormilcevas, Arch. PDV A. Žalneravičius, G. Laukys.",
+    "architects_en": null,
+    "description_lt": "Detalusis planas ir daugiabutis gyvenamasis namas su komercinėmis patalpomis Raitininkų g. 2, (Sporto g. 3) Vilniuje. Užsakovas: UAB \"Mabilta\". Komplekso nr. 00-0dg-1.",
+    "description_en": null,
+    "images": [
+      {
+        "file": "images/raitininku-2-vilnius/raitininku-2-vilnius-page.png",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": null,
+        "order": 0,
+        "note": "Full render of the project's PDF page (composite, not an individual photo)."
+      }
+    ]
+  },
+  {
+    "slug": "sba-degalines",
+    "order": 4,
+    "is_published": true,
+    "title_lt": "SBA koncerno kartotinės degalinės",
+    "title_en": null,
+    "year": "1996-1999",
+    "location_lt": "Kelios vietos Lietuvoje, realizuota Minske",
+    "location_en": null,
+    "architects_lt": "Arch. D. Čeplinskas, Arch. PDV G. Kuginys, Arch. A. Žalneravičius. Interjeras: SBA dizaineriai R. Jončas ir R. Sutkaitienė. Projekto vykdymo priežiūra Minske: R. Palubeckis.",
+    "architects_en": null,
+    "description_lt": "SBA koncerno kartotinės degalinės projektas su pririšimais keliose Lietuvos vietose, realizuota Minske. Užsakovas: SBA grupė.",
+    "description_en": null,
+    "images": [
+      {
+        "file": "images/sba-degalines/sba-degalines-page.png",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": null,
+        "order": 0,
+        "note": "Full render of the project's PDF page (composite, not an individual photo)."
+      }
+    ]
+  },
+  {
+    "slug": "bernardo-siltnamis",
+    "order": 5,
+    "is_published": true,
+    "title_lt": "Bernardo šiltnamis",
+    "title_en": null,
+    "year": "",
+    "location_lt": "Valakampiai, Vilnius",
+    "location_en": null,
+    "architects_lt": "Arch. A. Žalneravičius.",
+    "architects_en": null,
+    "description_lt": "Nedidelis mažabutis, panardintas į Valakampių pušyną. Kvadratiniai metrai „ant vištos kojos“ - daug gembių. Kiekvienas terasa-kiemelis žemėje, ant stogo turi po butą. Šiltnamis - būsto tipas tarp daugiabučio ir vienbučio namo, su visais pastarųjų privalumais.",
+    "description_en": null,
+    "images": [
+      {
+        "file": "images/bernardo-siltnamis/bernardo-siltnamis-page.png",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": null,
+        "order": 0,
+        "note": "Full render of the project's PDF page (composite, not an individual photo)."
+      }
+    ]
+  }
+]

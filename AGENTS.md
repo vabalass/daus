@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository.
+
+## Current state
+
+This repo holds only **content and design references** for a black & white
+architecture portfolio for Audrius Žalneravičius. The earlier Django
+prototype was deliberately removed (it is in git history; do not restore
+it unless asked). The site will be reimplemented later with a new framework.
+
+## Content
+
+- `data/projects.json`: array of projects in display order. Fields:
+  `slug`, `order`, `is_published`, `title_lt/en`, `year`, `location_lt/en`,
+  `architects_lt/en`, `description_lt/en`, `images[]` (`file`, `type`
+  photo|drawing, `caption_lt/en`, `order`). English fields are mostly empty.
+- `data/images/<slug>/<slug>-page.png`: full render of the project's PDF page
+  (composite). `crops/p*.jpg` = individual photos, `crops/d*.jpg` = drawings,
+  cropped by hand from those pages for the design mockups.
+- `docs/audrius_cv_projects.pdf`: original source. It uses a broken subset
+  font; metadata was transcribed by hand. Don't attempt OCR/auto-cropping
+  unless asked.
+- The site owner will later supply proper individual photos.
+
+## Design
+
+The agreed design lives in the Claude design canvas "DAUS portfolio design"
+(https://claude.ai/artifact/WLWQ8yKv55aPPwidBhFvMY): project list
+(numbered rows, photo + drawing), project detail (images stacked vertically,
+not clickable / no lightbox), phone view, LT default with EN toggle,
+Archivo Narrow, black & white.
