@@ -45,7 +45,7 @@ from the site itself (no Google Fonts).
   One-time Vercel and Keystatic Cloud setup: `docs/setup-vercel-keystatic.md`
 - `src/content/`: content files (YAML) written by Keystatic
 - `src/assets/projects/<slug>/`: Project images (cover photo, site plan, gallery)
-- `src/lib/content.ts`: the only way pages read content; fails the build on invalid content
+- `src/lib/content.ts`: the only way pages read content; leaves invalid content off the site with a `[Turinys]` build-log warning instead of failing the build
 - `docs/audrius_cv_projects.pdf`: original source document (CV + 27-project index);
   `docs/pdf-pages/`: a render of each project's PDF page
 - `docs/implementation-plan.md`, `GLOSSARY.md`, `docs/adr/`: plan, vocabulary, decisions

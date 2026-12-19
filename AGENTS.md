@@ -32,8 +32,10 @@ Vocabulary: `GLOSSARY.md`.
   photos.
 - Pages read content only through `src/lib/content.ts` (`getProjects`,
   `getSiteSettings`, `getCategories`), never the YAML or the Reader directly.
-  It checks content and fails the build on errors (required fields, missing
-  image files, Project order naming a missing slug).
+  It checks content but never fails the build on content mistakes (the owner
+  cannot see build logs): an incomplete Published Project, a missing or
+  unsupported image file, or a Project order entry naming a missing slug is
+  left out with a Lithuanian `[Turinys]` warning in the build log.
 - `docs/audrius_cv_projects.pdf`: original source, `docs/pdf-pages/`: a render
   of each project's PDF page. The PDF uses a broken subset font; metadata was
   transcribed by hand. Don't attempt OCR/auto-cropping unless asked.
