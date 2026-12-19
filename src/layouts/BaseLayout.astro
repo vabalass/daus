@@ -7,6 +7,7 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getSiteSettings } from '../lib/content';
+import { ogLocale, toLang } from '../lib/i18n';
 
 interface Props {
   /** Full <title>, also the link-preview title; defaults to "DAUS". */
@@ -17,8 +18,9 @@ interface Props {
   image?: ImageMetadata;
 }
 
+const lang = toLang(Astro.currentLocale);
 const settings = await getSiteSettings();
-const { title = 'DAUS', description = settings.description.lt, image } = Astro.props;
+const { title = 'DAUS', description = settings.description[lang], image } = Astro.props;
 
 // The 404 page is served at any unknown URL, so it gets no canonical address.
 const pageUrl = Astro.url.pathname.startsWith('/404') ? null : new URL(Astro.url.pathname, Astro.site).href;
@@ -30,19 +32,19 @@ const ogImageUrl = ogImage ? new URL(ogImage.src, Astro.site).href : null;
 ---
 
 <!doctype html>
-<html lang="lt">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    {description && <meta name="description" content={description} />}
     {pageUrl && <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DAUS" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    {description && <meta property="og:description" content={description} />}
     {pageUrl && <meta property="og:url" content={pageUrl} />}
-    <meta property="og:locale" content="lt_LT" />
+    <meta property="og:locale" content={ogLocale[lang]} />
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     {ogImageUrl && <meta property="og:image:width" content="1200" />}
     {ogImageUrl && <meta property="og:image:height" content="630" />}

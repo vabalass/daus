@@ -20,4 +20,10 @@ export default defineConfig({
   site,
   adapter: vercel(),
   integrations: [react(), keystatic()],
+  // LT at /, EN at /en/ (see src/lib/i18n.ts).
+  i18n: {
+    defaultLocale: 'lt',
+    locales: ['lt', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
 });
