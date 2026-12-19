@@ -45,7 +45,10 @@ GitHub → Vercel sees the push and rebuilds → the site updates in about a min
 6. **Settings → Git → Production Branch**: must be `main`. Until the
    `astro-site` PR is merged, `main` has no site, so merge the PR first (or
    deploy `astro-site` as a preview to look at it).
-7. Note the production domain, e.g. `daus.vercel.app` (**Settings → Domains**).
+7. Note the production domain (**Settings → Domains**). Live: `daus.lt`
+   (registered at domenai.lt; DNS there: `A @ 216.198.79.1`,
+   `CNAME www → …vercel-dns-017.com`; `www` redirects to the apex; keep the
+   MX/SPF/DMARC mail records). `daus-gamma.vercel.app` still works.
    You need it in step 4. If you add a custom domain later, repeat step 4 for it.
 
 ## 2. Create the Keystatic Cloud project
