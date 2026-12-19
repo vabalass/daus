@@ -15,6 +15,10 @@ export const getStaticPaths = (async () => {
 const { project, next } = Astro.props;
 ---
 
-<BaseLayout title={`${project.title.lt} — DAUS`}>
+<BaseLayout
+  title={`${project.title.lt} — DAUS`}
+  description={project.description.lt || undefined}
+  image={project.coverPhoto}
+>
   <ProjectDetail project={project} next={next} lang="lt" />
 </BaseLayout>
