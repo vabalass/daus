@@ -1,0 +1,26 @@
+---
+// English twin of src/pages/projektai/[slug].astro. The tab title falls back to
+// the LT Title so tabs are never blank; page text has no LT fallback.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { getProjects } from '../../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, next } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title.en || project.title.lt} — DAUS`}
+  description={project.description.en || undefined}
+  image={project.coverPhoto}
+>
+  <ProjectDetail project={project} next={next} lang="en" />
+</BaseLayout>

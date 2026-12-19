@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects, type Lang } from '../lib/content';
+import { projectPath } from '../lib/i18n';
+
+/** The Project list page, for one language (routes: / and /en/). */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = await getProjects();
+const sitePlanAlt = { lt: 'Situacijos schema', en: 'Site plan' }[lang];
+---
+
+<BaseLayout>
+  <ol class="projects">
+    {
+      projects.map((p, i) => (
+        <li data-category={p.category}>
+          <a class="row grid" href={projectPath(lang, p.slug)}>
+            <div class="plan-cell">
+              <span class="num" aria-hidden="true">
+                {p.number}
+              </span>
+              {p.sitePlan && (
+                <Image
+                  class="plan"
+                  src={p.sitePlan}
+                  alt={p.title[lang] ? `${sitePlanAlt} — ${p.title[lang]}` : sitePlanAlt}
+                  widths={[300, 600]}
+                  sizes="(min-width: 1440px) 297px, (max-width: 760px) calc(50vw - 24px), 21vw"
+                />
+              )}
+            </div>
+            <Image
+              class="ph"
+              src={p.coverPhoto}
+              alt={p.title[lang]}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 1440px) 792px, (max-width: 760px) calc(100vw - 48px), 55vw"
+            />
+            <div class="label-cell">
+              <p class="label">{p.shortLabel[lang]}</p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>
+
+<script>
+  import { initCategoryFilter } from '../scripts/category-filter';
+  initCategoryFilter();
+</script>
+
+<style>
+  .projects {
+    list-style: none;
+    margin: 0;
+    padding: 80px 0 0;
+  }
+  .row {
+    padding: 80px 0;
+    align-items: stretch;
+  }
+  /* Site plan: natural size, centred on the photo's midline, at most 380px tall. */
+  .plan-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 11px;
+    line-height: 1;
+    color: #e2e2e2;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 380px;
+  }
+  /* Cover photo: 3:2, greyscale, colour on hover/focus. */
+  .ph {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #f2f2f2;
+    filter: grayscale(1);
+    transition: filter 0.5s ease;
+  }
+  .row:hover .ph,
+  .row:focus-visible .ph {
+    filter: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ph {
+      transition: none;
+    }
+  }
+  /* Short label: one word per line. */
+  .label-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .label {
+    margin: 0;
+    width: min-content;
+    color: var(--grey);
+  }
+  /* Touch screens have no hover: show photos in colour. */
+  @media (hover: none) {
+    .ph {
+      filter: none;
+    }
+  }
+  /*
+   * Phone: photo, short label (wrapping normally), site plan below at most
+   * half width / 140px. The plan cell dissolves so its plan and number join
+   * the row; the faint number sits above the photo.
+   */
+  @media (max-width: 760px) {
+    .projects {
+      padding-top: 16px;
+    }
+    .row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 40px 0;
+    }
+    .plan-cell {
+      display: contents;
+    }
+    .num {
+      top: 22px;
+    }
+    .ph {
+      order: 1;
+    }
+    .label-cell {
+      order: 2;
+    }
+    .label {
+      width: auto;
+    }
+    .plan {
+      order: 3;
+      align-self: flex-start;
+      max-width: 50%;
+      max-height: 140px;
+      margin-top: 8px;
+    }
+  }
+</style>

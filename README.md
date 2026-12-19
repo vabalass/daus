@@ -15,10 +15,21 @@ npm run build    # production build into dist/ (this is the check; there is no t
 Astro 7 runs `npm run dev` as a background server: stop it with
 `npx astro dev stop`.
 
+## Site address
+
+Link previews (Open Graph) and canonical links need the site's absolute base
+URL. It comes from the `SITE_URL` environment variable (e.g.
+`SITE_URL=https://example.lt`, set it in the Vercel project settings once the
+domain is known). Without it, Vercel builds use the project's production
+domain and local builds use the placeholder `https://daus.example`
+(see `astro.config.mjs`).
+
 ## Layout
 
 - `src/pages/`: routes (`index.astro` is the home page)
-- `src/layouts/BaseLayout.astro`: page shell with header, `<main>` and footer
+- `src/layouts/BaseLayout.astro`: page shell with header, `<main>` and footer;
+  props `title`, `description`, `image` set the `<title>` and link-preview meta
+- `src/pages/404.astro`: the one site-wide "Puslapis nerastas" page
 - `src/components/`: `Header.astro`, `Footer.astro`
 - `src/styles/global.css`: colours, font, and the shared `.container` / `.grid` classes
 - `src/lib/site.ts`: studio description and contacts for the header and footer (from Site settings)
