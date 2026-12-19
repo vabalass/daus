@@ -51,3 +51,5 @@ from the site itself (no Google Fonts).
 - `docs/implementation-plan.md`, `GLOSSARY.md`, `docs/adr/`: plan, vocabulary, decisions
 - Design: Claude design canvas "DAUS portfolio design"
   (https://claude.ai/artifact/WLWQ8yKv55aPPwidBhFvMY)
+
+- Instrukcija svetainės redaktoriui (lietuviškai): `docs/instrukcija-redaktoriui.md`
