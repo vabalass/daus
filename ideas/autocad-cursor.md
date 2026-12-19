@@ -1,6 +1,6 @@
 # AutoCAD crosshair cursor
 
-**Status:** idea, not designed yet
+**Status:** done: option 2 (full-screen crosshair), `src/components/Crosshair.astro`
 
 ## What
 
@@ -39,8 +39,17 @@ or decoration. It suits the black & white, minimal design.
   for option 2, just move the lines with the pointer.
 - Hide the custom cursor when the mouse leaves the window.
 
+## Decision
+
+Option 2. Thin 1px hairlines across the whole window plus a 9px pickbox, in
+`rgba(17,17,17,0.35)` (quiet near-black, no `mix-blend-mode`). Only on
+`(hover: hover) and (pointer: fine)`; the native cursor is hidden there, except
+an I-beam in inputs. Instead of a hand on links, the pickbox fills in over
+anything clickable. Moves with `requestAnimationFrame` + `transform`, no easing
+at all (so nothing to switch off for reduced motion). Hidden when the mouse
+leaves the window; never runs under `/keystatic`.
+
 ## Open questions
 
-- Small cursor (1) or full-screen lines (2)?
 - Should the pickbox show the coordinates as AutoCAD does, for example a
   tiny `X 1204 Y 386` label next to the cursor? This is fun, but it may be too much.

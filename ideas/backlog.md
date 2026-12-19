@@ -21,6 +21,8 @@ Smaller ideas and open decisions collected while reviewing the design
 - [ ] "Apie" (about) section with bio and education?
 - [ ] The other 21 projects from the PDF index as a text-only list below the 6
       projects with images?
+- [x] AutoCAD crosshair pointer (full-screen hairlines + pickbox), see
+      `ideas/autocad-cursor.md`.
 - [ ] DAUS wordmark or his full name in the header?
 
 ## Build
