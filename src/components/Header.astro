@@ -1,0 +1,51 @@
+---
+import { siteSettings } from '../lib/site';
+
+// Placeholder menu; the category filter and links are wired up in the list-page ticket.
+const menu = [
+  { label: 'Visi projektai', href: '/' },
+  { label: 'Gyvenamieji', href: '/?kategorija=gyvenamieji' },
+  { label: 'Visuomeniniai', href: '/?kategorija=visuomeniniai' },
+  { label: 'Komerciniai', href: '/?kategorija=komerciniai' },
+  { label: 'Kontaktai', href: '#kontaktai' },
+];
+---
+
+<header class="container grid site-header">
+  <a class="logo" href="/">DAUS</a>
+  <p class="description">{siteSettings.description}</p>
+  <nav aria-label="Pagrindinis meniu">
+    {menu.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    padding-top: 40px;
+    align-items: start;
+  }
+  .logo {
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .description {
+    margin: 0;
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 16px;
+    line-height: 1.25;
+    color: var(--grey);
+  }
+  nav a {
+    white-space: nowrap;
+  }
+</style>

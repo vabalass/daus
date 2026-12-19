@@ -39,3 +39,21 @@ img {
   display: block;
   max-width: 100%;
 }
+
+/*
+ * Shared page grid: site plan | photo | narrow text column.
+ * .container centres content at 1440px with 80px side padding;
+ * .grid gives the three columns. Header, footer and the project list all use it.
+ */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) 96px;
+  column-gap: 48px;
+}

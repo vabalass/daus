@@ -1,0 +1,36 @@
+---
+import { siteSettings, telHref } from '../lib/site';
+
+const year = new Date().getFullYear(); // build year
+---
+
+<footer id="kontaktai" class="container grid site-footer">
+  <p class="copyright">© DAUS {year}</p>
+  <div class="contacts">
+    <a href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a>
+    <a href={telHref(siteSettings.phone)}>{siteSettings.phone}</a>
+    <span>{siteSettings.address}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 200px;
+    padding-bottom: 56px;
+    row-gap: 16px;
+    align-items: baseline;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--grey);
+  }
+  .copyright {
+    margin: 0;
+    color: var(--grey-light);
+  }
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    min-width: 0;
+  }
+</style>
