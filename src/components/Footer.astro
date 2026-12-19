@@ -33,4 +33,23 @@ const year = new Date().getFullYear(); // build year
     gap: 4px 32px;
     min-width: 0;
   }
+  /* Phone: contacts stacked, then the copyright. */
+  @media (max-width: 760px) {
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 80px;
+      padding-bottom: 40px;
+    }
+    .contacts {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .copyright {
+      order: 1;
+      margin-top: 20px;
+    }
+  }
 </style>
