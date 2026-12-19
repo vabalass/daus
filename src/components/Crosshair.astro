@@ -1,6 +1,6 @@
 ---
 /**
- * AutoCAD-style crosshair pointer: a large plus with finite arms (60px on
+ * AutoCAD-style crosshair pointer: a large plus with finite arms (40px on
  * each side, not across the whole window) and a pickbox, following the mouse. Only for a fine pointer that can hover (mouse,
  * trackpad); touch screens get nothing. The overlay never takes clicks.
  * See ideas/autocad-cursor.md.
@@ -34,7 +34,7 @@
     pointer-events: none;
     opacity: 0;
     --crosshair-ink: rgba(17, 17, 17, 0.35);
-    --crosshair-arm: 60px;
+    --crosshair-arm: 40px;
   }
   html.has-crosshair .crosshair.is-visible {
     opacity: 1;
@@ -58,9 +58,9 @@
     background: var(--crosshair-ink);
   }
   .crosshair-box {
-    width: 9px;
-    height: 9px;
-    margin: -4px 0 0 -4px;
+    width: 7px;
+    height: 7px;
+    margin: -3px 0 0 -3px;
     border: 1px solid var(--crosshair-ink);
   }
   /* Over something clickable the pickbox fills in, so links still read as links. */
