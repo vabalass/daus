@@ -48,6 +48,10 @@ The agreed design lives in the Claude design canvas "DAUS portfolio design"
 not clickable / no lightbox), phone view, LT default with EN toggle,
 Archivo Narrow, black & white.
 
+Motion: only the scroll reveal in `src/components/ScrollReveal.astro` (rows and
+images rise and fade in, and sink away again when scrolled back up). Other
+motion styles were tried and set aside on branch `prototype/motion`.
+
 ## Ideas
 
 `ideas/` holds one Markdown file per idea (see `ideas/README.md`), plus

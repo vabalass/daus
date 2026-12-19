@@ -1,0 +1,86 @@
+---
+/**
+ * Scroll reveal ("Iškilimas", chosen from the motion prototype on branch
+ * prototype/motion). Project rows, gallery images and page blocks rise and fade
+ * in as they enter the screen, and sink away again when you scroll back up past
+ * them (only below the screen: things you scrolled past stay visible).
+ * The header fades in on load.
+ *
+ * Inline in <head> so the hidden state is set before the first paint. Without
+ * JavaScript, IntersectionObserver or with reduced motion, nothing is hidden.
+ */
+---
+
+<script is:inline>
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    root.classList.add('motion');
+    addEventListener('DOMContentLoaded', () => {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) e.target.classList.add('is-visible');
+            // Hide again only when it leaves below the screen (scrolling up).
+            else if (e.boundingClientRect.top > 0) e.target.classList.remove('is-visible');
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+      );
+      document
+        .querySelectorAll('.projects .row, .gallery figure, .intro, .about > *, .project-nav')
+        .forEach((el) => {
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+    });
+  })();
+</script>
+
+<style is:global>
+  .motion {
+    --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .motion .site-header > * {
+    animation: reveal-header 1s var(--reveal-ease) both;
+  }
+  .motion .site-header > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .motion .site-header > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  @keyframes reveal-header {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  /* Hidden state; in a project row the photo comes first, then plan, then label. */
+  .motion .row.reveal :is(.ph, .plan, .label, .num),
+  .motion figure.reveal > *,
+  .motion :is(.intro, .about > *, .project-nav).reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+      opacity 1s var(--reveal-ease),
+      transform 1.1s var(--reveal-ease),
+      filter 0.5s ease; /* keeps the cover photo's colour-on-hover fade */
+  }
+  .motion .row.reveal .plan {
+    transition-delay: 0.12s;
+  }
+  .motion .row.reveal :is(.label, .num) {
+    transition-delay: 0.24s;
+  }
+  .motion figure.reveal figcaption {
+    transition-delay: 0.2s;
+  }
+  .motion .row.reveal.is-visible :is(.ph, .plan, .label, .num),
+  .motion figure.reveal.is-visible > *,
+  .motion :is(.intro, .about > *, .project-nav).reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
