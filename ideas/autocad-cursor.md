@@ -41,15 +41,13 @@ or decoration. It suits the black & white, minimal design.
 
 ## Decision
 
-Option 1: a small CSS cursor. A 25px plus with short, finite 1px arms in near-black
-at 55% opacity, hotspot in the centre; fully black over links and buttons; I-beam
-in inputs. Only on `(hover: hover) and (pointer: fine)`. No script, so no lag and
-nothing to block clicks.
+A large plus that follows the mouse: 1px arms 60px long on each side (finite, not
+across the whole window) and a 9px pickbox in the centre, near-black at 35%
+opacity. The pickbox fills in over links and buttons. Script overlay
+(`requestAnimationFrame` + `transform`, no easing), `pointer-events: none`, only
+on `(hover: hover) and (pointer: fine)`, never under `/keystatic`; I-beam kept in
+inputs.
 
-Full-window hairlines (option 2) were built first and rejected by the owner's
-family: lines across the whole screen are too much. The cursor must stay a plus.
-
-## Open questions
-
-- Should the pickbox show the coordinates as AutoCAD does, for example a
-  tiny `X 1204 Y 386` label next to the cursor? This is fun, but it may be too much.
+History: full-window hairlines were too much; a small 25px CSS cursor plus was
+too small. CSS cursors can't reliably be this large (browsers cap/block cursors
+over 32–128px), hence the overlay.
