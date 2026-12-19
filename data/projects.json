@@ -14,13 +14,39 @@
     "description_en": null,
     "images": [
       {
+        "file": "images/maudyklos-5c-elniakampis/crops/p1.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 0
+      },
+      {
+        "file": "images/maudyklos-5c-elniakampis/crops/p2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 1
+      },
+      {
+        "file": "images/maudyklos-5c-elniakampis/crops/p3.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 2
+      },
+      {
         "file": "images/maudyklos-5c-elniakampis/maudyklos-5c-elniakampis-page.png",
         "type": "photo",
         "caption_lt": "",
         "caption_en": null,
-        "order": 0,
+        "order": 3,
         "note": "Full render of the project's PDF page (composite, not an individual photo)."
       }
+    ],
+    "cover_photo": "images/maudyklos-5c-elniakampis/crops/p1.jpg",
+    "cover_drawing": null,
+    "missing": [
+      "drawing"
     ]
   },
   {
@@ -38,14 +64,44 @@
     "description_en": null,
     "images": [
       {
+        "file": "images/rasu-39-vilnius/crops/d1.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 0
+      },
+      {
+        "file": "images/rasu-39-vilnius/crops/d2.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 1
+      },
+      {
+        "file": "images/rasu-39-vilnius/crops/p1.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 2
+      },
+      {
+        "file": "images/rasu-39-vilnius/crops/p2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 3
+      },
+      {
         "file": "images/rasu-39-vilnius/rasu-39-vilnius-page.png",
         "type": "photo",
         "caption_lt": "",
         "caption_en": null,
-        "order": 0,
+        "order": 4,
         "note": "Full render of the project's PDF page (composite, not an individual photo)."
       }
-    ]
+    ],
+    "cover_photo": "images/rasu-39-vilnius/crops/p1.jpg",
+    "cover_drawing": "images/rasu-39-vilnius/crops/d1.jpg"
   },
   {
     "slug": "valanciaus-17-palanga",
@@ -62,14 +118,51 @@
     "description_en": null,
     "images": [
       {
+        "file": "images/valanciaus-17-palanga/crops/d1.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 0
+      },
+      {
+        "file": "images/valanciaus-17-palanga/crops/d2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 1
+      },
+      {
+        "file": "images/valanciaus-17-palanga/crops/d3.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 2
+      },
+      {
+        "file": "images/valanciaus-17-palanga/crops/p1.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 3
+      },
+      {
+        "file": "images/valanciaus-17-palanga/crops/p2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 4
+      },
+      {
         "file": "images/valanciaus-17-palanga/valanciaus-17-palanga-page.png",
         "type": "photo",
         "caption_lt": "",
         "caption_en": null,
-        "order": 0,
+        "order": 5,
         "note": "Full render of the project's PDF page (composite, not an individual photo)."
       }
-    ]
+    ],
+    "cover_photo": "images/valanciaus-17-palanga/crops/p1.jpg",
+    "cover_drawing": "images/valanciaus-17-palanga/crops/d3.jpg"
   },
   {
     "slug": "raitininku-2-vilnius",
@@ -86,14 +179,51 @@
     "description_en": null,
     "images": [
       {
+        "file": "images/raitininku-2-vilnius/crops/d1.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 0
+      },
+      {
+        "file": "images/raitininku-2-vilnius/crops/d2.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 1
+      },
+      {
+        "file": "images/raitininku-2-vilnius/crops/p1.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 2
+      },
+      {
+        "file": "images/raitininku-2-vilnius/crops/p2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 3
+      },
+      {
+        "file": "images/raitininku-2-vilnius/crops/p3.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 4
+      },
+      {
         "file": "images/raitininku-2-vilnius/raitininku-2-vilnius-page.png",
         "type": "photo",
         "caption_lt": "",
         "caption_en": null,
-        "order": 0,
+        "order": 5,
         "note": "Full render of the project's PDF page (composite, not an individual photo)."
       }
-    ]
+    ],
+    "cover_photo": "images/raitininku-2-vilnius/crops/p1.jpg",
+    "cover_drawing": "images/raitininku-2-vilnius/crops/d2.jpg"
   },
   {
     "slug": "sba-degalines",
@@ -110,13 +240,39 @@
     "description_en": null,
     "images": [
       {
+        "file": "images/sba-degalines/crops/p1.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 0
+      },
+      {
+        "file": "images/sba-degalines/crops/p2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 1
+      },
+      {
+        "file": "images/sba-degalines/crops/p3.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 2
+      },
+      {
         "file": "images/sba-degalines/sba-degalines-page.png",
         "type": "photo",
         "caption_lt": "",
         "caption_en": null,
-        "order": 0,
+        "order": 3,
         "note": "Full render of the project's PDF page (composite, not an individual photo)."
       }
+    ],
+    "cover_photo": "images/sba-degalines/crops/p1.jpg",
+    "cover_drawing": null,
+    "missing": [
+      "drawing"
     ]
   },
   {
@@ -134,13 +290,50 @@
     "description_en": null,
     "images": [
       {
+        "file": "images/bernardo-siltnamis/crops/d1.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 0
+      },
+      {
+        "file": "images/bernardo-siltnamis/crops/d2.jpg",
+        "type": "drawing",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 1
+      },
+      {
+        "file": "images/bernardo-siltnamis/crops/p1.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 2
+      },
+      {
+        "file": "images/bernardo-siltnamis/crops/p2.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 3
+      },
+      {
+        "file": "images/bernardo-siltnamis/crops/p3.jpg",
+        "type": "photo",
+        "caption_lt": "",
+        "caption_en": "",
+        "order": 4
+      },
+      {
         "file": "images/bernardo-siltnamis/bernardo-siltnamis-page.png",
         "type": "photo",
         "caption_lt": "",
         "caption_en": null,
-        "order": 0,
+        "order": 5,
         "note": "Full render of the project's PDF page (composite, not an individual photo)."
       }
-    ]
+    ],
+    "cover_photo": "images/bernardo-siltnamis/crops/p2.jpg",
+    "cover_drawing": "images/bernardo-siltnamis/crops/d1.jpg"
   }
 ]
