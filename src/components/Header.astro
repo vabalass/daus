@@ -1,13 +1,19 @@
 ---
 import { siteSettings } from '../lib/site';
+import { getCategories } from '../lib/content';
 
-// Placeholder menu; the category filter and links are wired up in the list-page ticket.
-const menu = [
-  { label: 'Visi projektai', href: '/' },
-  { label: 'Gyvenamieji', href: '/?kategorija=gyvenamieji' },
-  { label: 'Visuomeniniai', href: '/?kategorija=visuomeniniai' },
-  { label: 'Komerciniai', href: '/?kategorija=komerciniai' },
-  { label: 'Kontaktai', href: '#kontaktai' },
+/**
+ * Main menu. Category items are plain links to /?kategorija=<value>; on the
+ * Project list (home page) the filter script in src/scripts/category-filter.ts
+ * takes over their clicks and filters in place. Only the home page marks an
+ * item as current ("Visi projektai" until the script reads the URL).
+ */
+const categories = await getCategories();
+const isHome = Astro.url.pathname === '/';
+
+const filters = [
+  { label: 'Visi projektai', href: '/', category: '' },
+  ...categories.map((c) => ({ label: c.label.lt, href: `/?kategorija=${c.value}`, category: c.value })),
 ];
 ---
 
@@ -15,7 +21,24 @@ const menu = [
   <a class="logo" href="/">DAUS</a>
   <p class="description">{siteSettings.description}</p>
   <nav aria-label="Pagrindinis meniu">
-    {menu.map((item) => <a href={item.href}>{item.label}</a>)}
+    {
+      filters.map((f) => (
+        <a
+          href={f.href}
+          data-filter={f.category}
+          aria-current={isHome && f.category === '' ? 'page' : undefined}
+        >
+          {f.label}
+        </a>
+      ))
+    }
+    <a href="#kontaktai">Kontaktai</a>
+    {/* Language switch: wired up with the English pages (#19). */}
+    <div class="lang">
+      <span class="lang-current">LT</span>
+      <span aria-hidden="true" class="lang-sep">/</span>
+      <span>EN</span>
+    </div>
   </nav>
 </header>
 
@@ -47,5 +70,18 @@ const menu = [
   }
   nav a {
     white-space: nowrap;
+  }
+  nav a[aria-current] {
+    color: var(--ink);
+  }
+  .lang {
+    display: flex;
+    gap: 4px;
+  }
+  .lang-current {
+    color: var(--ink);
+  }
+  .lang-sep {
+    color: #bbb;
   }
 </style>
