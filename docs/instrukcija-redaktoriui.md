@@ -72,8 +72,8 @@ Redaktoriaus mygtukai yra angliškai (**Save**: išsaugoti, **Add**: pridėti, *
 2. Lietuviškai parašykite, ką norite pakeisti. Pavyzdžiui:
    - „Puslapyje Apie nuotrauką perkelk į dešinę pusę.“
    - „Sąraše projektų pavadinimus padaryk šiek tiek didesnius.“
-3. Claude padarys pakeitimą ir paruoš jį peržiūrai (tai vadinama „pull request“).
-4. Praneškite man. Peržiūrėsiu ir patvirtinsiu, o po patvirtinimo pakeitimas maždaug po minutės bus svetainėje.
+3. Claude padarys pakeitimą, pats jį patikrins ir įkels į svetainę.
+4. Maždaug po minutės pakeitimas bus matomas svetainėje. Jei nematote, atnaujinkite puslapį.
 
 ---
 
