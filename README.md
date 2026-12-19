@@ -29,7 +29,9 @@ from the site itself (no Google Fonts).
 ## Content and design references
 
 - `keystatic.config.ts`: content model (Projects, Project order, Site settings);
-  the editor runs at http://127.0.0.1:4321/keystatic under `npm run dev`
+  the editor runs at http://127.0.0.1:4321/keystatic under `npm run dev` (local
+  files, no login); in production it uses Keystatic Cloud login at `/keystatic`.
+  One-time Vercel and Keystatic Cloud setup: `docs/setup-vercel-keystatic.md`
 - `src/content/`: content files (YAML) written by Keystatic
 - `src/assets/projects/<slug>/`: Project images (cover photo, site plan, gallery)
 - `src/lib/content.ts`: the only way pages read content; fails the build on invalid content
