@@ -41,13 +41,13 @@ or decoration. It suits the black & white, minimal design.
 
 ## Decision
 
-Option 2. Thin 1px hairlines across the whole window plus a 9px pickbox, in
-`rgba(17,17,17,0.35)` (quiet near-black, no `mix-blend-mode`). Only on
-`(hover: hover) and (pointer: fine)`; the native cursor is hidden there, except
-an I-beam in inputs. Instead of a hand on links, the pickbox fills in over
-anything clickable. Moves with `requestAnimationFrame` + `transform`, no easing
-at all (so nothing to switch off for reduced motion). Hidden when the mouse
-leaves the window; never runs under `/keystatic`.
+Option 1: a small CSS cursor. A 25px plus with short, finite 1px arms in near-black
+at 55% opacity, hotspot in the centre; fully black over links and buttons; I-beam
+in inputs. Only on `(hover: hover) and (pointer: fine)`. No script, so no lag and
+nothing to block clicks.
+
+Full-window hairlines (option 2) were built first and rejected by the owner's
+family: lines across the whole screen are too much. The cursor must stay a plus.
 
 ## Open questions
 
