@@ -57,3 +57,17 @@ img {
   grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) 96px;
   column-gap: 48px;
 }
+
+/*
+ * Phone (<= 760px): 24px side padding, one column. Components that need a
+ * different phone arrangement (header, list rows) override this.
+ */
+@media (max-width: 760px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

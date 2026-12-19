@@ -84,4 +84,32 @@ const filters = [
   .lang-sep {
     color: #bbb;
   }
+  /* Phone: DAUS + description on the left, menu stacked on the right. */
+  @media (max-width: 760px) {
+    .site-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 24px;
+      row-gap: 14px;
+      padding-top: 28px;
+    }
+    .logo {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 17px;
+    }
+    .description {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 16px;
+    }
+    nav {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    /* Taller touch targets. */
+    nav a,
+    .lang {
+      padding: 2px 0;
+    }
+  }
 </style>
