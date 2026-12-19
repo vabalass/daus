@@ -1,6 +1,6 @@
 # Kaip keisti svetainę DAUS
 
-Svetainė: **https://daus-gamma.vercel.app**
+Svetainė: **https://daus.lt**
 
 Yra du būdai:
 
@@ -20,7 +20,7 @@ Tam Claude nereikia.
 
 ### Kiekvieną kartą
 
-1. Atsidarykite **https://daus-gamma.vercel.app/keystatic**
+1. Atsidarykite **https://daus.lt/keystatic**
 2. Prisijunkite savo el. paštu ir slaptažodžiu.
 3. Kairėje pasirinkite, ką norite keisti:
 
