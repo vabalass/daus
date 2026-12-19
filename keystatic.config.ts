@@ -44,6 +44,7 @@ export default config({
     brand: { name: 'DAUS' },
     navigation: {
       Turinys: ['projects', 'projectOrder'],
+      Puslapiai: ['about'],
       Nustatymai: ['siteSettings'],
     },
   },
@@ -167,6 +168,29 @@ export default config({
             itemLabel: (props) => props.value ?? 'Pasirinkite projektą',
           },
         ),
+      },
+    }),
+    about: singleton({
+      label: 'Apie',
+      path: 'src/content/about',
+      format: { data: 'yaml' },
+      schema: {
+        text_lt: fields.text({
+          label: lt('Tekstas'),
+          description: 'Puslapio „Apie“ tekstas. Tuščia eilutė pradeda naują pastraipą.',
+          multiline: true,
+        }),
+        text_en: fields.text({
+          label: en('Tekstas'),
+          description: 'Jei tuščia, angliškame puslapyje teksto nėra.',
+          multiline: true,
+        }),
+        photo: fields.image({
+          label: 'Nuotrauka',
+          description: 'Neprivaloma. Rodoma kairėje teksto pusėje.',
+          directory: 'src/assets/about',
+          publicPath: '/src/assets/about/',
+        }),
       },
     }),
     siteSettings: singleton({

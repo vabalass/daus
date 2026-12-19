@@ -7,7 +7,9 @@
  * - a Published Project without Title, Short label, Category or Cover photo, or
  *   whose Cover photo file is missing or unsupported: the Project is skipped;
  * - a missing or unsupported Site plan or gallery image: that image is skipped;
- * - a Project order entry naming a missing Project: the entry is skipped.
+ * - a Project order entry naming a missing Project: the entry is skipped;
+ * - a missing About page file: the page shows nothing; a missing or unsupported
+ *   About photo: the photo is skipped.
  * Only missing Site settings still fail the build.
  */
 import type { ImageMetadata } from 'astro';
@@ -53,6 +55,12 @@ export interface SiteSettings {
   address: string;
 }
 
+/** The About page ("Apie"). Text paragraphs are split on blank lines. */
+export interface About {
+  paragraphs: Record<Lang, string[]>;
+  photo: ImageMetadata | null;
+}
+
 const categoryLabelsEn: Record<CategoryValue, string> = {
   gyvenamieji: 'Residential',
   visuomeniniai: 'Public',
@@ -67,7 +75,10 @@ const ALL_CATEGORIES: Category[] = categoryOptions.map((o) => ({
 // Keys are exactly the values Keystatic stores (publicPath + file name).
 // Lower- and upper-case extensions: cameras save e.g. "IMG_0001.JPG".
 const imageFiles = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/projects/**/*.{jpg,jpeg,png,webp,avif,gif,svg,JPG,JPEG,PNG,WEBP,AVIF,GIF,SVG}',
+  [
+    '/src/assets/projects/**/*.{jpg,jpeg,png,webp,avif,gif,svg,JPG,JPEG,PNG,WEBP,AVIF,GIF,SVG}',
+    '/src/assets/about/**/*.{jpg,jpeg,png,webp,avif,gif,svg,JPG,JPEG,PNG,WEBP,AVIF,GIF,SVG}',
+  ],
 );
 const SUPPORTED_IMAGE = /\.(jpe?g|png|webp|avif|gif|svg)$/i;
 
@@ -188,11 +199,29 @@ async function loadSiteSettings(): Promise<SiteSettings> {
   };
 }
 
-type Content = { projects: Project[]; settings: SiteSettings };
+const toParagraphs = (text: string): string[] =>
+  text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+async function loadAbout(): Promise<About> {
+  const a = await reader.singletons.about.read();
+  if (!a) {
+    warn('Nėra puslapio „Apie“ turinio (src/content/about.yaml); puslapis rodomas tuščias.');
+    return { paragraphs: { lt: [], en: [] }, photo: null };
+  }
+  return {
+    paragraphs: { lt: toParagraphs(a.text_lt), en: toParagraphs(a.text_en) },
+    photo: a.photo ? await loadImage(a.photo, 'Puslapis „Apie“, nuotrauka') : null,
+  };
+}
+
+type Content = { projects: Project[]; settings: SiteSettings; about: About };
 
 async function loadContent(): Promise<Content> {
-  const [projects, settings] = await Promise.all([loadProjects(), loadSiteSettings()]);
-  return { projects, settings };
+  const [projects, settings, about] = await Promise.all([loadProjects(), loadSiteSettings(), loadAbout()]);
+  return { projects, settings, about };
 }
 
 // A build loads content once and shares it between pages. `npm run dev` reads
@@ -221,6 +250,10 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   return (await load()).settings;
+}
+
+export async function getAbout(): Promise<About> {
+  return (await load()).about;
 }
 
 /** Categories, in menu order, that have at least one Published Project. */

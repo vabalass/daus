@@ -52,3 +52,8 @@ _Avoid_: Sort, ranking
 **Site settings** (Svetainės nustatymai):
 The studio description, contact details and footer text, edited in one place.
 _Avoid_: Config, global content
+
+**About page** (Apie):
+A page with the owner's own text about the studio and an optional photo, edited in one
+place; reached from the main menu.
+_Avoid_: Bio, profile, info page

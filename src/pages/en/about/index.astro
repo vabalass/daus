@@ -1,0 +1,12 @@
+---
+// English twin of src/pages/apie/index.astro.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AboutPage from '../../../components/AboutPage.astro';
+import { getAbout } from '../../../lib/content';
+
+const about = await getAbout();
+---
+
+<BaseLayout title="About — DAUS" image={about.photo ?? undefined}>
+  <AboutPage about={about} lang="en" />
+</BaseLayout>

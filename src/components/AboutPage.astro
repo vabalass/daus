@@ -1,0 +1,84 @@
+---
+/**
+ * About page body (everything inside <main>), for one language: optional photo
+ * in the left column, text in the photo column, title in the narrow column.
+ * Routes: src/pages/apie/index.astro and src/pages/en/about/index.astro.
+ * Empty text in a language shows no text (no fallback to LT).
+ */
+import { Image } from 'astro:assets';
+import type { About, Lang } from '../lib/content';
+
+interface Props {
+  about: About;
+  lang: Lang;
+}
+
+const { about, lang } = Astro.props;
+const title = { lt: 'Apie', en: 'About' }[lang];
+const paragraphs = about.paragraphs[lang];
+---
+
+<section class="grid about">
+  <div class="photo">
+    {
+      about.photo && (
+        <Image
+          src={about.photo}
+          alt=""
+          widths={[400, 800]}
+          sizes="(max-width: 760px) calc(100vw - 48px), 25vw"
+        />
+      )
+    }
+  </div>
+  <div class="text">{paragraphs.map((p) => <p>{p}</p>)}</div>
+  <h1>{title}</h1>
+</section>
+
+<style>
+  .about {
+    align-items: start;
+    padding-top: 152px;
+  }
+  .photo {
+    min-width: 0;
+  }
+  .photo img {
+    width: 100%;
+    height: auto;
+  }
+  .text {
+    max-width: 600px;
+    color: var(--grey);
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+  .text p {
+    margin: 0 0 1.6em;
+  }
+  .text p:last-child {
+    margin-bottom: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--grey);
+  }
+  /* Phone: title, text, then the photo. */
+  @media (max-width: 760px) {
+    .about {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 64px;
+    }
+    h1 {
+      order: -1;
+    }
+    .photo {
+      order: 1;
+    }
+  }
+</style>

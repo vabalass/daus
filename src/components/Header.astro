@@ -1,12 +1,13 @@
 ---
 import { getCategories, getSiteSettings } from '../lib/content';
-import { SHOW_LANGUAGE_TOGGLE, equivalentPath, listPath, toLang } from '../lib/i18n';
+import { SHOW_LANGUAGE_TOGGLE, aboutPath, equivalentPath, listPath, toLang } from '../lib/i18n';
 
 /**
  * Main menu. Category items are plain links to <list>?kategorija=<value>; on
  * the Project list the filter script in src/scripts/category-filter.ts takes
  * over their clicks and filters in place. Only the Project list marks an item
- * as current ("Visi projektai" until the script reads the URL).
+ * as current ("Visi projektai" until the script reads the URL); the About
+ * page marks "Apie".
  * The LT/EN toggle shows only when SHOW_LANGUAGE_TOGGLE is on.
  */
 const lang = toLang(Astro.currentLocale);
@@ -14,10 +15,12 @@ const categories = await getCategories();
 const settings = await getSiteSettings();
 const home = listPath(lang);
 const isHome = Astro.url.pathname === home;
+const about = aboutPath(lang);
+const isAbout = Astro.url.pathname.replace(/\/?$/, '/') === about;
 
 const ui = {
-  lt: { all: 'Visi projektai', contact: 'Kontaktai', nav: 'Pagrindinis meniu', toggle: 'Kalba' },
-  en: { all: 'All projects', contact: 'Contact', nav: 'Main menu', toggle: 'Language' },
+  lt: { all: 'Visi projektai', about: 'Apie', contact: 'Kontaktai', nav: 'Pagrindinis meniu', toggle: 'Kalba' },
+  en: { all: 'All projects', about: 'About', contact: 'Contact', nav: 'Main menu', toggle: 'Language' },
 }[lang];
 
 const filters = [
@@ -43,6 +46,7 @@ const otherHref = equivalentPath(Astro.url.pathname, otherLang);
         </a>
       ))
     }
+    <a href={about} aria-current={isAbout ? 'page' : undefined}>{ui.about}</a>
     <a href="#kontaktai">{ui.contact}</a>
     {
       SHOW_LANGUAGE_TOGGLE && (
