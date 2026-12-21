@@ -1,6 +1,6 @@
 /**
  * Category filter on the Project list. Menu links carry data-filter (a
- * Category value, '' for "Visi projektai"); list rows carry data-category.
+ * Category value, '' for "Projektai"); list rows carry data-category.
  * The filter lives in ?kategorija=<value>: clicking a menu link pushes it,
  * loading or back/forward re-applies it. An unknown value shows every row.
  */
