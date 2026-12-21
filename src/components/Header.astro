@@ -6,7 +6,7 @@ import { SHOW_LANGUAGE_TOGGLE, aboutPath, equivalentPath, listPath, toLang } fro
  * Main menu. Category items are plain links to <list>?kategorija=<value>; on
  * the Project list the filter script in src/scripts/category-filter.ts takes
  * over their clicks and filters in place. Only the Project list marks an item
- * as current ("Visi projektai" until the script reads the URL); the About
+ * as current ("Projektai" until the script reads the URL); the About
  * page marks "Apie".
  * The LT/EN toggle shows only when SHOW_LANGUAGE_TOGGLE is on.
  */
@@ -19,7 +19,7 @@ const about = aboutPath(lang);
 const isAbout = Astro.url.pathname.replace(/\/?$/, '/') === about;
 
 const ui = {
-  lt: { all: 'Visi projektai', about: 'Apie', contact: 'Kontaktai', nav: 'Pagrindinis meniu', toggle: 'Kalba' },
+  lt: { all: 'Projektai', about: 'Apie', contact: 'Kontaktai', nav: 'Pagrindinis meniu', toggle: 'Kalba' },
   en: { all: 'All projects', about: 'About', contact: 'Contact', nav: 'Main menu', toggle: 'Language' },
 }[lang];
 

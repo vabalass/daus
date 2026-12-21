@@ -23,7 +23,7 @@ Vocabulary: `GLOSSARY.md`. Editor login decision: `docs/adr/0001-keystatic-cloud
 ## Behaviour
 
 - List: three columns (site plan | cover photo | short label one word per line), centred on the photo's midline. Photos greyscale, colour on hover (desktop).
-- Menu (right column): Visi projektai, categories, Kontaktai, LT/EN. Category filter is client-side and reflected in the URL (`/?kategorija=gyvenamieji`). Categories with no published projects are hidden. Projects keep their order number when filtered.
+- Menu (right column): Projektai, categories, Kontaktai, LT/EN. Category filter is client-side and reflected in the URL (`/?kategorija=gyvenamieji`). Categories with no published projects are hidden. Projects keep their order number when filtered.
 - Empty site plan → empty white space (no placeholder box).
 - Project page URL: `/projektai/<slug>/`, EN `/en/projects/<slug>/`; slug fixed at creation.
 - Project page: "← Atgal" top-left, "Kitas →" top-right (loops last → first), "← Atgal" again at the bottom. Empty fields (years, architects, location) are omitted.
